@@ -31,9 +31,11 @@ export class Albums extends APIResource {
    * create fields must match; omitted fields leave existing values intact. A
    * different supplied value returns 409 without changing the record; repeating that
    * request does not resolve the conflict. Omitting the name uses the default name
-   * New Album. A new album starts empty; add assets to it to populate it. A reused
-   * album may already contain assets. Does not delete existing records. To rename an
-   * existing album, update it instead of creating a new one.
+   * New Album. A name held by an album in trash also returns 409; restore that album
+   * and rename it, or permanently delete it, first. A new album starts empty; add
+   * assets to it to populate it. A reused album may already contain assets. Does not
+   * delete existing records. To rename an existing album, update it instead of
+   * creating a new one.
    */
   create(body: AlbumCreateParams, options?: RequestOptions): APIPromise<AlbumResponse> {
     return this._client.post('/api/albums', { body, ...options });
@@ -42,7 +44,8 @@ export class Albums extends APIResource {
   /**
    * Fetches one album's metadata by ID (name, description, cover, counts). The
    * response is metadata only and does not include the album's assets — to get them,
-   * list assets with `album_id`.
+   * list assets with `album_id`. Returns an album in trash too, with `trashed_at`
+   * set; its assets are hidden until it is restored.
    */
   retrieve(albumID: string, options?: RequestOptions): APIPromise<AlbumResponse> {
     return this._client.get(path`/api/albums/${albumID}`, options);
@@ -54,8 +57,9 @@ export class Albums extends APIResource {
    * unchanged; a null description or cover clears that field. Does not delete the
    * album or its assets. Renaming to another record's name in the same library
    * returns 409. Names ignore case and surrounding whitespace; retrying the same
-   * collision does not resolve it. Does not change which assets are in the album;
-   * add or remove the album's assets for that.
+   * collision does not resolve it. An album in trash returns 404 until it is
+   * restored. Does not change which assets are in the album; add or remove the
+   * album's assets for that.
    */
   update(albumID: string, body: AlbumUpdateParams, options?: RequestOptions): APIPromise<AlbumResponse> {
     return this._client.patch(path`/api/albums/${albumID}`, { body, ...options });
@@ -65,6 +69,9 @@ export class Albums extends APIResource {
    * Returns a paginated list of albums ordered by creation time (newest first),
    * optionally filtered by name, asset membership or ID. Use this to enumerate a
    * user's albums or to find which albums contain a specific asset (via `asset_id`).
+   *
+   * By default albums in trash are excluded. Pass `state=trashed` to list them, most
+   * recently trashed first, or `state=all` for both.
    *
    * Returns album metadata only — to list the assets inside an album, list assets
    * with `album_id`.
@@ -80,10 +87,11 @@ export class Albums extends APIResource {
   }
 
   /**
-   * Deletes the album itself. Assets that were in the album remain in the library —
-   * only the album and its asset-links are removed. To soft-delete the underlying
-   * assets, move them to trash; to detach specific assets from an album you keep,
-   * remove them from the album.
+   * Permanently deletes the album itself, in or out of trash. Assets that were in
+   * the album remain in the library — only the album and its asset-links are
+   * removed. To remove the album recoverably, move it to trash instead. To
+   * soft-delete the underlying assets, move them to trash; to detach specific assets
+   * from an album you keep, remove them from the album.
    */
   delete(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
     return this._client.delete(path`/api/albums/${albumID}`, options);
@@ -148,6 +156,12 @@ export interface AlbumResponse {
    * The oldest asset date (local_datetime) in the album, or null if empty
    */
   start_date?: string | null;
+
+  /**
+   * When this album was moved to trash (ISO 8601, UTC). `null` for live albums.
+   * Albums in trash are excluded from default list results and keep their assets.
+   */
+  trashed_at?: string | null;
 }
 
 export type AlbumDeleteResponse = Shared.DeletionResponse;
@@ -219,6 +233,12 @@ export interface AlbumListParams extends CursorPageParams {
    * are matched literally.
    */
   name?: string | null;
+
+  /**
+   * Which albums to return: `live` (default; excludes albums in trash), `trashed`
+   * (only albums in trash, most recently trashed first), or `all` (both).
+   */
+  state?: 'live' | 'trashed' | 'all';
 }
 
 Albums.AssetsAssociations = AssetsAssociations;

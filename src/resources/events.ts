@@ -97,12 +97,22 @@ export class Events extends APIResource {
    * `asset_id` (a trashed asset returns none), and refetch by ID the people and
    * stack that your copy of its faces and of the asset names.
    *
+   * **Album trash and restore:** `album_trashed` moves an album to the trash and
+   * `album_restored` brings it back; `album_deleted` stays permanent deletion. Act
+   * on these event types rather than on a re-read: fetching a trashed album by ID
+   * still returns it, with `trashed_at` set, so remove it from your copy on
+   * `album_trashed` (listing albums omits it). Neither is accompanied by
+   * `album_asset_*` events. A trashed album's memberships are hidden from membership
+   * reads and come back with it, so on `album_restored` re-read the album and its
+   * memberships.
+   *
    * **Event types:**
    *
    * - `asset_created`, `asset_updated`, `asset_trashed`, `asset_restored`,
    *   `asset_deleted`
    * - `asset_moved_out`, `asset_moved_in`
-   * - `album_created`, `album_updated`, `album_deleted`
+   * - `album_created`, `album_updated`, `album_trashed`, `album_restored`,
+   *   `album_deleted`
    * - `library_trashed`, `library_restored`
    * - `person_created`, `person_updated`, `person_deleted`
    * - `face_created`, `face_updated`, `face_deleted`

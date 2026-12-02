@@ -63,6 +63,7 @@ describe('resource albums', () => {
           limit: 1,
           name: 'name',
           starting_after_id: 'starting_after_id',
+          state: 'live',
         },
         { path: '/_stainless_unknown_path' },
       ),
