@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.195.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.194.0...v0.195.0) (2026-12-02)
+
+### Features
+
+* **albums:** `client.albums.assetsAssociations.remove()` now reports which assets it removed. It returns an `AssetsAssociationRemoveResponse` with two arrays of asset IDs instead of an empty `DeletionResponse`. `removed_assets` lists the IDs this call removed from the album. `not_in_album_assets` lists every other requested ID: IDs that were never in the album, IDs another request removed first, and IDs an earlier attempt removed before the SDK retried the call. These are not errors. Each distinct requested ID appears in exactly one array, in no guaranteed order. To undo a removal, re-add only `removed_assets`. `AssetsAssociationRemoveResponse` is now its own interface rather than an alias of `DeletionResponse`. Code that stores the result as a `DeletionResponse` still compiles, but a mock or stub that returns `{}` as an `AssetsAssociationRemoveResponse` now needs both arrays. ([95ad9fa](https://github.com/gumnut-ai/photos-sdk-typescript/commit/95ad9fa4b4bafd40f390038ee5c6620a581f3ffb))
+
 ## [0.194.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.193.0...v0.194.0) (2026-11-24)
 
 ### ⚠ BREAKING CHANGES
