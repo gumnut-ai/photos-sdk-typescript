@@ -131,6 +131,7 @@ import {
   AlbumListParams,
   AlbumResponse,
   AlbumResponsesCursorPage,
+  AlbumTrashResponse,
   AlbumUpdateParams,
   Albums,
 } from './resources/albums/albums';
@@ -1067,6 +1068,7 @@ export declare namespace Gumnut {
     Albums as Albums,
     type AlbumResponse as AlbumResponse,
     type AlbumDeleteResponse as AlbumDeleteResponse,
+    type AlbumTrashResponse as AlbumTrashResponse,
     type AlbumResponsesCursorPage as AlbumResponsesCursorPage,
     type AlbumCreateParams as AlbumCreateParams,
     type AlbumUpdateParams as AlbumUpdateParams,

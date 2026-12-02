@@ -4,6 +4,7 @@ export {
   Albums,
   type AlbumResponse,
   type AlbumDeleteResponse,
+  type AlbumTrashResponse,
   type AlbumCreateParams,
   type AlbumUpdateParams,
   type AlbumListParams,

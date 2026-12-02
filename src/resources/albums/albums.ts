@@ -96,6 +96,32 @@ export class Albums extends APIResource {
   delete(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
     return this._client.delete(path`/api/albums/${albumID}`, options);
   }
+
+  /**
+   * Restores an album from trash with the same ID, name, description, cover and
+   * assets. Assets permanently deleted while the album was in trash are gone from
+   * it; assets in trash stay hidden until they are restored. Succeeds on an album
+   * that is not in trash, so repeating it or racing another member's restore is
+   * harmless. Returns the album. Reverses moving an album to trash; list albums with
+   * `state=trashed` to find them. To restore photos, restore the assets.
+   */
+  restore(albumID: string, options?: RequestOptions): APIPromise<AlbumResponse> {
+    return this._client.post(path`/api/albums/${albumID}/restore`, options);
+  }
+
+  /**
+   * Moves the album to trash. It disappears from album lists, album filters and
+   * search for every member of the library, but keeps its name, description, cover
+   * and assets. The assets themselves stay in the library. Idempotent: trashing an
+   * album already in trash changes nothing. An album in trash is permanently deleted
+   * after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
+   * set, its name stays reserved, and it cannot be updated or have assets added or
+   * removed. Restore the album to undo it. To trash its photos as well, move the
+   * assets to trash.
+   */
+  trash(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
+    return this._client.post(path`/api/albums/${albumID}/trash`, options);
+  }
 }
 
 export type AlbumResponsesCursorPage = CursorPage<AlbumResponse>;
@@ -166,6 +192,8 @@ export interface AlbumResponse {
 }
 
 export type AlbumDeleteResponse = Shared.DeletionResponse;
+
+export type AlbumTrashResponse = Shared.DeletionResponse;
 
 export interface AlbumCreateParams {
   /**
@@ -248,6 +276,7 @@ export declare namespace Albums {
   export {
     type AlbumResponse as AlbumResponse,
     type AlbumDeleteResponse as AlbumDeleteResponse,
+    type AlbumTrashResponse as AlbumTrashResponse,
     type AlbumResponsesCursorPage as AlbumResponsesCursorPage,
     type AlbumCreateParams as AlbumCreateParams,
     type AlbumUpdateParams as AlbumUpdateParams,

@@ -89,6 +89,7 @@ Types:
 
 - <code><a href="./src/resources/albums/albums.ts">AlbumResponse</a></code>
 - <code><a href="./src/resources/albums/albums.ts">AlbumDeleteResponse</a></code>
+- <code><a href="./src/resources/albums/albums.ts">AlbumTrashResponse</a></code>
 
 Methods:
 
@@ -97,6 +98,8 @@ Methods:
 - <code title="patch /api/albums/{album_id}">client.albums.<a href="./src/resources/albums/albums.ts">update</a>(albumID, { ...params }) -> AlbumResponse</code>
 - <code title="get /api/albums">client.albums.<a href="./src/resources/albums/albums.ts">list</a>({ ...params }) -> AlbumResponsesCursorPage</code>
 - <code title="delete /api/albums/{album_id}">client.albums.<a href="./src/resources/albums/albums.ts">delete</a>(albumID) -> DeletionResponse</code>
+- <code title="post /api/albums/{album_id}/restore">client.albums.<a href="./src/resources/albums/albums.ts">restore</a>(albumID) -> AlbumResponse</code>
+- <code title="post /api/albums/{album_id}/trash">client.albums.<a href="./src/resources/albums/albums.ts">trash</a>(albumID) -> DeletionResponse</code>
 
 ## AssetsAssociations
 
