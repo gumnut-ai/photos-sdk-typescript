@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.196.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.195.0...v0.196.0) (2026-12-02)
+
+
+### Features
+
+* **api:** api update ([1f6595d](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1f6595dc53fc15d5dd6ad99506576220fffa9e16))
+* **api:** api update ([64a8353](https://github.com/gumnut-ai/photos-sdk-typescript/commit/64a83531153e190c2f6dc54a3aea6f67ac1440ea))
+* **api:** map album trash and restore methods ([#201](https://github.com/gumnut-ai/photos-sdk-typescript/issues/201)) ([a6bd560](https://github.com/gumnut-ai/photos-sdk-typescript/commit/a6bd56003303de920e0a4c5bb9f8be353ba73383))
+
+
+### Chores
+
+* **deps:** update dependency glob to v14.0.6 [security] ([#199](https://github.com/gumnut-ai/photos-sdk-typescript/issues/199)) ([f1d6c48](https://github.com/gumnut-ai/photos-sdk-typescript/commit/f1d6c4896053fc28a22e2a72d51c462942d984b7))
+
 ## [0.195.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.194.0...v0.195.0) (2026-12-02)
 
 ### Features
