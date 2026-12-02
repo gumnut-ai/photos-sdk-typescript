@@ -1,7 +1,6 @@
 // File generated from our OpenAPI spec. See CONTRIBUTING.md for details.
 
 import { APIResource } from '../../core/resource';
-import * as Shared from '../shared';
 import { APIPromise } from '../../core/api-promise';
 import { RequestOptions } from '../../internal/request-options';
 import { path } from '../../internal/utils/path';
@@ -28,15 +27,16 @@ export class AssetsAssociations extends APIResource {
 
   /**
    * Detaches one or more assets from the given album. The assets themselves remain
-   * in the library and in any other albums they belong to. Move assets to trash to
-   * soft-delete them entirely. To empty an album completely, list its album-asset
-   * links and remove those assets, or delete the album itself.
+   * in the library and in any other albums they belong to. IDs not in the album are
+   * skipped without error and returned as `not_in_album_assets`. Move assets to
+   * trash to soft-delete them entirely. To empty an album completely, list its
+   * album-asset links and remove those assets, or delete the album itself.
    */
   remove(
     albumID: string,
     body: AssetsAssociationRemoveParams,
     options?: RequestOptions,
-  ): APIPromise<Shared.DeletionResponse> {
+  ): APIPromise<AssetsAssociationRemoveResponse> {
     return this._client.delete(path`/api/albums/${albumID}/assets`, { body, ...options });
   }
 }
@@ -68,7 +68,22 @@ export interface AssetsAssociationAddResponse {
   not_found_assets: Array<string>;
 }
 
-export type AssetsAssociationRemoveResponse = Shared.DeletionResponse;
+export interface AssetsAssociationRemoveResponse {
+  /**
+   * Requested asset IDs that were not in the album when this call ran, so nothing
+   * was removed for them (not an error). This includes IDs another request removed
+   * first, and IDs that do not exist or belong to another library. A retried request
+   * whose first attempt already committed reports that attempt's IDs here, not in
+   * `removed_assets`, so a client's Undo may have nothing to re-add.
+   */
+  not_in_album_assets: Array<string>;
+
+  /**
+   * Asset IDs whose album membership this call removed. Each distinct requested ID
+   * appears in exactly one of `removed_assets` and `not_in_album_assets`.
+   */
+  removed_assets: Array<string>;
+}
 
 export interface AssetsAssociationAddParams {
   /**
