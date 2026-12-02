@@ -31,11 +31,10 @@ export class Albums extends APIResource {
    * create fields must match; omitted fields leave existing values intact. A
    * different supplied value returns 409 without changing the record; repeating that
    * request does not resolve the conflict. Omitting the name uses the default name
-   * New Album. A name held by an album in trash also returns 409; restore that album
-   * and rename it, or permanently delete it, first. A new album starts empty; add
-   * assets to it to populate it. A reused album may already contain assets. Does not
-   * delete existing records. To rename an existing album, update it instead of
-   * creating a new one.
+   * New Album. Albums in trash are ignored: a name used only by an album in trash
+   * creates a new album. A new album starts empty; add assets to it to populate it.
+   * A reused album may already contain assets. Does not delete existing records. To
+   * rename an existing album, update it instead of creating a new one.
    */
   create(body: AlbumCreateParams, options?: RequestOptions): APIPromise<AlbumResponse> {
     return this._client.post('/api/albums', { body, ...options });
@@ -55,7 +54,7 @@ export class Albums extends APIResource {
    * Updates album metadata (name, description, and/or cover). Changes overwrite
    * current metadata; there is no automatic undo. Omitted fields and a null name are
    * unchanged; a null description or cover clears that field. Does not delete the
-   * album or its assets. Renaming to another record's name in the same library
+   * album or its assets. Renaming to another live album's name in the same library
    * returns 409. Names ignore case and surrounding whitespace; retrying the same
    * collision does not resolve it. An album in trash returns 404 until it is
    * restored. Does not change which assets are in the album; add or remove the
@@ -102,8 +101,10 @@ export class Albums extends APIResource {
    * assets. Assets permanently deleted while the album was in trash are gone from
    * it; assets in trash stay hidden until they are restored. Succeeds on an album
    * that is not in trash, so repeating it or racing another member's restore is
-   * harmless. Returns the album. Reverses moving an album to trash; list albums with
-   * `state=trashed` to find them. To restore photos, restore the assets.
+   * harmless. Returns the album. If a live album now has the same name, ignoring
+   * case and surrounding whitespace, returns 409 and the album stays in trash;
+   * rename the live album, then restore. Reverses moving an album to trash; list
+   * albums with `state=trashed` to find them. To restore photos, restore the assets.
    */
   restore(albumID: string, options?: RequestOptions): APIPromise<AlbumResponse> {
     return this._client.post(path`/api/albums/${albumID}/restore`, options);
@@ -115,9 +116,9 @@ export class Albums extends APIResource {
    * and assets. The assets themselves stay in the library. Idempotent: trashing an
    * album already in trash changes nothing. An album in trash is permanently deleted
    * after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
-   * set, its name stays reserved, and it cannot be updated or have assets added or
-   * removed. Restore the album to undo it. To trash its photos as well, move the
-   * assets to trash.
+   * set, its name is free for another album, and it cannot be updated or have assets
+   * added or removed. Restore the album to undo it. To trash its photos as well,
+   * move the assets to trash.
    */
   trash(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
     return this._client.post(path`/api/albums/${albumID}/trash`, options);
