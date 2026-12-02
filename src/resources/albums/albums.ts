@@ -159,7 +159,8 @@ export interface AlbumResponse {
 
   /**
    * When this album was moved to trash (ISO 8601, UTC). `null` for live albums.
-   * Albums in trash are excluded from default list results and keep their assets.
+   * Albums in trash are excluded from default list results, keep their assets, and
+   * are permanently deleted after the configured retention window.
    */
   trashed_at?: string | null;
 }
