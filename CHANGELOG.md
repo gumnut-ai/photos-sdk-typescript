@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.196.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.195.0...v0.196.0) (2026-12-02)
+
+### Features
+
+* **albums:** albums can now be moved to trash and restored. `client.albums.trash(albumID)` hides an album from album lists, album filters and search, but keeps its name, description, cover and assets; the photos themselves stay in the library. `client.albums.restore(albumID)` brings it back unchanged and returns the `AlbumResponse`. Both are safe to repeat. An album left in trash is permanently deleted after 90 days. `client.albums.delete()` still deletes the album permanently, in or out of trash. ([a6bd560](https://github.com/gumnut-ai/photos-sdk-typescript/commit/a6bd56003303de920e0a4c5bb9f8be353ba73383))
+* **albums:** `AlbumResponse` has a new optional `trashed_at` field, set while the album is in trash and `null` otherwise. `albums.retrieve()` still returns an album in trash, with `trashed_at` set. ([64a8353](https://github.com/gumnut-ai/photos-sdk-typescript/commit/64a83531153e190c2f6dc54a3aea6f67ac1440ea)), ([1f6595d](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1f6595dc53fc15d5dd6ad99506576220fffa9e16))
+* **albums:** `albums.list()` takes a `state` parameter: `'live'` (the default), `'trashed'` (most recently trashed first) or `'all'`. ([64a8353](https://github.com/gumnut-ai/photos-sdk-typescript/commit/64a83531153e190c2f6dc54a3aea6f67ac1440ea))
+* **events:** `events.get()` and `events.list()` can return the new `album_trashed` and `album_restored` event types. `album_deleted` still means permanent deletion. Neither comes with `album_asset_*` events: on `album_trashed`, drop the album from your copy; on `album_restored`, re-read the album and its memberships. ([64a8353](https://github.com/gumnut-ai/photos-sdk-typescript/commit/64a83531153e190c2f6dc54a3aea6f67ac1440ea))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `albums.list()` now leaves out albums in trash unless you pass `state='trashed'` or `state='all'`.
+* `albums.update()`, `albums.assetsAssociations.add()` and `albums.assetsAssociations.remove()` throw `NotFoundError` while the album is in trash. Restore it first.
+* An album in trash keeps its name reserved: `albums.create()` or `albums.update()` with that name throws `ConflictError` (409).
+
 ## [0.195.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.194.0...v0.195.0) (2026-12-02)
 
 ### Features
