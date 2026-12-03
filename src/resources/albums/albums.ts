@@ -86,11 +86,11 @@ export class Albums extends APIResource {
   }
 
   /**
-   * Permanently deletes the album itself, in or out of trash. Assets that were in
-   * the album remain in the library — only the album and its asset-links are
-   * removed. To remove the album recoverably, move it to trash instead. To
-   * soft-delete the underlying assets, move them to trash; to detach specific assets
-   * from an album you keep, remove them from the album.
+   * Permanently deletes an album that is in trash, with its asset links. The assets
+   * stay in the library. Only the library owner can do this, and it cannot be
+   * undone. Returns 409 if the album is not in trash — move it to trash first.
+   * Succeeds without a change if the album is already gone. Albums in trash are also
+   * deleted after 90 days.
    */
   delete(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
     return this._client.delete(path`/api/albums/${albumID}`, options);
@@ -117,8 +117,9 @@ export class Albums extends APIResource {
    * album already in trash changes nothing. An album in trash is permanently deleted
    * after 90 days. While in trash, fetching it by ID returns it with `trashed_at`
    * set, its name is free for another album, and it cannot be updated or have assets
-   * added or removed. Restore the album to undo it. To trash its photos as well,
-   * move the assets to trash.
+   * added or removed. Restore the album to undo it. The library owner can
+   * permanently delete an album in trash before the retention period ends. To trash
+   * its photos as well, move the assets to trash.
    */
   trash(albumID: string, options?: RequestOptions): APIPromise<Shared.DeletionResponse> {
     return this._client.post(path`/api/albums/${albumID}/trash`, options);

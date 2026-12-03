@@ -30,7 +30,7 @@ export class AssetsAssociations extends APIResource {
    * in the library and in any other albums they belong to. IDs not in the album are
    * skipped without error and returned as `not_in_album_assets`. Move assets to
    * trash to soft-delete them entirely. To empty an album completely, list its
-   * album-asset links and remove those assets, or delete the album itself.
+   * album-asset links and remove those assets, or move the album itself to trash.
    */
   remove(
     albumID: string,
