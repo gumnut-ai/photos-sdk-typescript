@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.197.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.196.0...v0.197.0) (2026-12-03)
+
+### Documentation
+
+* **albums:** the `albums.delete()`, `albums.trash()`, `albums.restore()`, `albums.create()` and `albums.update()` doc comments describe the album trash rules under API behavior below, and `albums.assetsAssociations.remove()` now suggests moving an album to trash rather than deleting it. ([a1cc9d8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/a1cc9d81e25434f2c5e40fa444882e85053c108f)), ([c69b171](https://github.com/gumnut-ai/photos-sdk-typescript/commit/c69b1714e68a1efca136e41a2693d4c0af975b68))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `albums.delete()` now permanently deletes only an album that is already in trash, and only the library owner can call it. It throws `ConflictError` (409) for an album that is not in trash, so call `albums.trash()` first, and `PermissionDeniedError` (403) for a collaborator or viewer, or for an API key or OAuth token without permanent-delete permission. It still succeeds without a change if the album is already gone. Permanent deletion cannot be undone.
+* An album in trash no longer keeps its name reserved, as the 0.196.0 notes said. `albums.create()` and `albums.update()` ignore albums in trash, so creating an album with a name used only by an album in trash makes a new, separate album, and renaming to that name succeeds. `albums.restore()` throws `ConflictError` (409) if a live album now has the same name, ignoring case and surrounding whitespace; the album stays in trash, so rename the live album, then restore.
+
 ## [0.196.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.195.0...v0.196.0) (2026-12-02)
 
 ### Features
