@@ -26,6 +26,7 @@ describe('resource albumAssets', () => {
         {
           album_id: 'album_id',
           asset_id: 'asset_id',
+          asset_state: 'live',
           ids: ['string', 'string'],
           library_id: 'library_id',
           limit: 1,

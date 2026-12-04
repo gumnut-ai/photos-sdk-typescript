@@ -90,6 +90,13 @@ export interface AlbumAssetListParams extends CursorPageParams {
   asset_id?: string | null;
 
   /**
+   * Which link records to return by their asset's trash state: `live` (default)
+   * leaves out assets in trash, and `all` also returns link records of assets in
+   * trash. Link records of albums in trash are never returned.
+   */
+  asset_state?: 'live' | 'all';
+
+  /**
    * Look up specific album-asset link records by ID (max 200). The ID has the
    * `album_asset_` prefix. Accepts multiple `ids=` query params or a single
    * comma-delimited value (e.g., `ids=album_asset_1,album_asset_2`).
