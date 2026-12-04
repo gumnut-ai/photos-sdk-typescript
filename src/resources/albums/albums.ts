@@ -138,7 +138,7 @@ export interface AlbumResponse {
   id: string;
 
   /**
-   * Total number of assets in this album
+   * Number of live assets in this album. Excludes assets in trash.
    */
   asset_count: number;
 
