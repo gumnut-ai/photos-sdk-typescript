@@ -75,14 +75,15 @@ export class Stacks extends APIResource {
 
   /**
    * Takes the selected photos or videos out of a stack. IDs outside the stack are
-   * skipped. Removing its chosen cover clears that choice. If fewer than 2 members
-   * remain, they become ungrouped. Photos in Trash count toward the minimum.
+   * skipped and returned as `not_in_stack_assets`. Removing its chosen cover clears
+   * that choice. If fewer than 2 members remain, they become ungrouped. Photos in
+   * Trash count toward the minimum.
    */
   removeAssets(
     stackID: string,
     body: StackRemoveAssetsParams,
     options?: RequestOptions,
-  ): APIPromise<Shared.DeletionResponse> {
+  ): APIPromise<StackRemoveAssetsResponse> {
     return this._client.delete(path`/api/stacks/${stackID}/assets`, { body, ...options });
   }
 
@@ -161,6 +162,25 @@ export interface StackResponse {
   primary_asset_id?: string | null;
 }
 
+export interface StackRemoveAssetsResponse {
+  /**
+   * Requested asset IDs that were not in the stack when this call ran, so nothing
+   * was removed for them (not an error). This includes IDs another request removed
+   * first, and IDs that do not exist or belong to another library. A retried request
+   * whose first attempt already committed reports that attempt's IDs here, not in
+   * `removed_assets`, so a client's Undo may have nothing to re-add. If an earlier
+   * request dissolved the stack, the call returns 404 instead.
+   */
+  not_in_stack_assets: Array<string>;
+
+  /**
+   * Asset IDs this call took out of the stack. Each distinct requested ID appears in
+   * exactly one of `removed_assets` and `not_in_stack_assets`. Members freed because
+   * the stack dissolved are not listed unless they were requested.
+   */
+  removed_assets: Array<string>;
+}
+
 export type StackCreateStackResponse = StackResponse;
 
 export type StackListStacksResponse = StackResponse;
@@ -172,8 +192,6 @@ export type StackSetCoverResponse = StackResponse;
 export type StackAddAssetsToStackResponse = StackResponse;
 
 export type StackDeleteResponse = Shared.DeletionResponse;
-
-export type StackRemoveAssetsResponse = Shared.DeletionResponse;
 
 export interface StackAddAssetsToStackParams {
   /**
@@ -255,13 +273,13 @@ export interface StackSetCoverParams {
 export declare namespace Stacks {
   export {
     type StackResponse as StackResponse,
+    type StackRemoveAssetsResponse as StackRemoveAssetsResponse,
     type StackCreateStackResponse as StackCreateStackResponse,
     type StackListStacksResponse as StackListStacksResponse,
     type StackRetrieveStackResponse as StackRetrieveStackResponse,
     type StackSetCoverResponse as StackSetCoverResponse,
     type StackAddAssetsToStackResponse as StackAddAssetsToStackResponse,
     type StackDeleteResponse as StackDeleteResponse,
-    type StackRemoveAssetsResponse as StackRemoveAssetsResponse,
     type StackResponsesCursorPage as StackResponsesCursorPage,
     type StackListStacksResponsesCursorPage as StackListStacksResponsesCursorPage,
     type StackAddAssetsToStackParams as StackAddAssetsToStackParams,

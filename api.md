@@ -278,13 +278,13 @@ Methods:
 Types:
 
 - <code><a href="./src/resources/stacks.ts">StackResponse</a></code>
+- <code><a href="./src/resources/stacks.ts">StackRemoveAssetsResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackCreateStackResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackListStacksResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackRetrieveStackResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackSetCoverResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackAddAssetsToStackResponse</a></code>
 - <code><a href="./src/resources/stacks.ts">StackDeleteResponse</a></code>
-- <code><a href="./src/resources/stacks.ts">StackRemoveAssetsResponse</a></code>
 
 Methods:
 
@@ -292,7 +292,7 @@ Methods:
 - <code title="post /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/resources/stacks.ts">addAssetsToStack</a>(stackID, { ...params }) -> StackResponse</code>
 - <code title="post /api/stacks">client.stacks.<a href="./src/resources/stacks.ts">createStack</a>({ ...params }) -> StackResponse</code>
 - <code title="get /api/stacks">client.stacks.<a href="./src/resources/stacks.ts">listStacks</a>({ ...params }) -> StackResponsesCursorPage</code>
-- <code title="delete /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/resources/stacks.ts">removeAssets</a>(stackID, { ...params }) -> DeletionResponse</code>
+- <code title="delete /api/stacks/{stack_id}/assets">client.stacks.<a href="./src/resources/stacks.ts">removeAssets</a>(stackID, { ...params }) -> StackRemoveAssetsResponse</code>
 - <code title="get /api/stacks/{stack_id}">client.stacks.<a href="./src/resources/stacks.ts">retrieveStack</a>(stackID) -> StackResponse</code>
 - <code title="patch /api/stacks/{stack_id}">client.stacks.<a href="./src/resources/stacks.ts">setCover</a>(stackID, { ...params }) -> StackResponse</code>
 
