@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.198.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.197.0...v0.198.0) (2026-12-04)
+
+
+### Features
+
+* **api:** api update ([dd8c29e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/dd8c29e7de47c1018520b93fe5354c6aebb7d17b))
+* **api:** api update ([80712dd](https://github.com/gumnut-ai/photos-sdk-typescript/commit/80712dd551c3773d39c7b58458165566710d951c))
+* **api:** type the stack asset removal response ([dd8c29e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/dd8c29e7de47c1018520b93fe5354c6aebb7d17b))
+
 ## [0.197.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.196.0...v0.197.0) (2026-12-03)
 
 ### Documentation
