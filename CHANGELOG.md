@@ -2,12 +2,13 @@
 
 ## [0.198.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.197.0...v0.198.0) (2026-12-04)
 
-
 ### Features
 
-* **api:** api update ([dd8c29e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/dd8c29e7de47c1018520b93fe5354c6aebb7d17b))
-* **api:** api update ([80712dd](https://github.com/gumnut-ai/photos-sdk-typescript/commit/80712dd551c3773d39c7b58458165566710d951c))
-* **api:** type the stack asset removal response ([dd8c29e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/dd8c29e7de47c1018520b93fe5354c6aebb7d17b))
+* **stacks:** `client.stacks.removeAssets()` now reports which assets it removed. It returns a `StackRemoveAssetsResponse` with two arrays of asset IDs instead of an empty `DeletionResponse`. `removed_assets` lists the IDs this call took out of the stack. `not_in_stack_assets` lists every other requested ID: IDs that were never in the stack, IDs another request removed first, and IDs an earlier attempt removed before the SDK retried the call. These are not errors. Each distinct requested ID appears in exactly one array, in no guaranteed order. A removal that leaves fewer than 2 members still ungroups the rest, but only requested IDs are listed; once a stack is gone, a later call throws `NotFoundError`. To undo a removal, re-add only `removed_assets`. `StackRemoveAssetsResponse` is now its own interface rather than an alias of `DeletionResponse`. Code that stores the result as a `DeletionResponse` still compiles, but a mock or stub that returns `{}` as a `StackRemoveAssetsResponse` now needs both arrays. ([dd8c29e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/dd8c29e7de47c1018520b93fe5354c6aebb7d17b))
+
+### Documentation
+
+* **stacks:** the `stacks` method doc comments describe stack behavior in plainer terms, such as how `createStack()` and `addAssetsToStack()` move a whole stack when you include its chosen cover. The behavior itself is unchanged. ([80712dd](https://github.com/gumnut-ai/photos-sdk-typescript/commit/80712dd551c3773d39c7b58458165566710d951c))
 
 ## [0.197.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.196.0...v0.197.0) (2026-12-03)
 
