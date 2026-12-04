@@ -2,10 +2,13 @@
 
 ## [0.199.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.198.0...v0.199.0) (2026-12-04)
 
-
 ### Features
 
-* **api:** api update ([f87e0a7](https://github.com/gumnut-ai/photos-sdk-typescript/commit/f87e0a7872cc7d24a159d20df64cea6f884386b3))
+* **album-assets:** `client.albumAssets.list()` takes a new optional `asset_state` query parameter, `live` or `all`. It is typed `'live' | 'all'`. The default, `live`, behaves as before and leaves out memberships of photos in the trash. `all` also returns memberships of photos in the trash. Memberships of albums in the trash are never returned, whichever value you pass. Fetching one membership by ID still reports not found when its photo is in the trash, so a row returned by `all` can be not found when fetched by ID. A server that predates the option ignores it and returns only live memberships, so use it against an up-to-date API. ([f87e0a7](https://github.com/gumnut-ai/photos-sdk-typescript/commit/f87e0a7872cc7d24a159d20df64cea6f884386b3))
+
+### Documentation
+
+* **events:** the `client.events.list()` doc comment now says that a client which keeps a trashed photo's memberships and hides them can read memberships with `asset_state=all` instead of re-reading them on `asset_trashed` and `asset_restored`, and that the same read after `album_restored` also returns memberships of photos still in the trash. The behavior itself is unchanged. ([f87e0a7](https://github.com/gumnut-ai/photos-sdk-typescript/commit/f87e0a7872cc7d24a159d20df64cea6f884386b3))
 
 ## [0.198.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.197.0...v0.198.0) (2026-12-04)
 
