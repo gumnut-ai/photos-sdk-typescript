@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.200.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.199.0...v0.200.0) (2026-12-09)
+
+
+### Features
+
+* **api:** api update ([33f3ce2](https://github.com/gumnut-ai/photos-sdk-typescript/commit/33f3ce2bd50421b8f707bee218921eb0b9898053))
+* **api:** api update ([8d624c4](https://github.com/gumnut-ai/photos-sdk-typescript/commit/8d624c47d7d8e5d5820bd1f2066a2376b4bb5138))
+* **api:** api update ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
+* **api:** api update ([1d9db4e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1d9db4e951a38db59290122061a4995ec3aee48f))
+* **api:** api update ([502c43a](https://github.com/gumnut-ai/photos-sdk-typescript/commit/502c43aae06ce4f5e19c6ad58d2814232b856be1))
+* **api:** api update ([9207356](https://github.com/gumnut-ai/photos-sdk-typescript/commit/92073568f89b3756ff7a14736ed2010921415621))
+* **api:** api update ([9f90059](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9f900596478e57b61533e8e802335dedab8c40da))
+* **api:** map the contributor list endpoint ([9bb6e55](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9bb6e55d64a75390e1ba7ad7bbd37360a91ca0ed))
+
 ## [0.199.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.198.0...v0.199.0) (2026-12-04)
 
 ### Features
