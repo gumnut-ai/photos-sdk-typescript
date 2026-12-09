@@ -2,17 +2,36 @@
 
 ## [0.200.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.199.0...v0.200.0) (2026-12-09)
 
+### ⚠ BREAKING CHANGES
+
+* **libraries:** `LibraryResponse.asset_count` and `LibraryResponse.storage_used_bytes` are now `number | null` and are `null` for a `guest` library, and `LibraryResponse.role` can now be `'guest'`. Type checkers flag code that uses either count without checking for `null`, or that handles only the `owner`, `viewer` and `collaborator` roles. A `guest` entry is a library the caller reaches only through albums they joined, and only the Gumnut app's own sessions get one: API keys, OAuth tokens and MCP never do, so their responses keep the old values. ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
+* **albums:** `AlbumResponse` has a new required `role` field (see Features), so a mock or stub that builds an `AlbumResponse` now needs it. ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
 
 ### Features
 
-* **api:** api update ([33f3ce2](https://github.com/gumnut-ai/photos-sdk-typescript/commit/33f3ce2bd50421b8f707bee218921eb0b9898053))
-* **api:** api update ([8d624c4](https://github.com/gumnut-ai/photos-sdk-typescript/commit/8d624c47d7d8e5d5820bd1f2066a2376b4bb5138))
-* **api:** api update ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
-* **api:** api update ([1d9db4e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1d9db4e951a38db59290122061a4995ec3aee48f))
-* **api:** api update ([502c43a](https://github.com/gumnut-ai/photos-sdk-typescript/commit/502c43aae06ce4f5e19c6ad58d2814232b856be1))
-* **api:** api update ([9207356](https://github.com/gumnut-ai/photos-sdk-typescript/commit/92073568f89b3756ff7a14736ed2010921415621))
-* **api:** api update ([9f90059](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9f900596478e57b61533e8e802335dedab8c40da))
-* **api:** map the contributor list endpoint ([9bb6e55](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9bb6e55d64a75390e1ba7ad7bbd37360a91ca0ed))
+* **contributors:** new `client.contributors.list()` lists the users who uploaded a library's live assets, or, with `album_id`, the live assets in one album. Each `ContributorResponse` has `id`, `display_name` (`null` when no display name is available) and `asset_count`, the number of those assets the user uploaded. Results are ordered by `asset_count`, highest first, and include only active accounts with live uploads in that scope. It returns a `ContributorResponsesCursorPage` that pages on `starting_after_id` with `limit` from 1 to 200 (default 20), like `client.people.list()`, so `for await` iterates every contributor. Use it to show a name for an asset's `contributor_id` and to offer a contributor filter. ([9bb6e55](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9bb6e55d64a75390e1ba7ad7bbd37360a91ca0ed))
+* **assets:** `AssetResponse` has a new optional `contributor_id` field, the ID of the user who uploaded the asset. It is `null` when no uploader is recorded: the asset predates upload attribution, or the uploader's user record was removed. A deleted account is deactivated and keeps its ID. Look up display names with `client.contributors.list()`; an ID with no entry there has no display name to show. ([1d9db4e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1d9db4e951a38db59290122061a4995ec3aee48f))
+* **assets:** `client.assets.list()`, `client.assets.counts()`, `client.assets.clusterByGeo()`, `client.search.search()` and `client.search.searchAssets()` take a new optional `contributor_ids` parameter that returns only assets uploaded by any of the given users. Pass an asset's `contributor_id` or the `id` of a `client.contributors.list()` entry; an ID that matches no contributor adds no assets. It accepts up to 200 IDs and narrows results together with the other filters, such as album and person. ([1d9db4e](https://github.com/gumnut-ai/photos-sdk-typescript/commit/1d9db4e951a38db59290122061a4995ec3aee48f))
+* **assets:** `client.assets.create()` takes a new optional `album_id` parameter that uploads straight into an album. The album must be live and in the upload's library, or the call throws `NotFoundError` (404) and nothing is stored. When the call succeeds, the asset is in that album, including when the upload deduplicates to an existing asset. The response is unchanged and does not say whether the asset was newly added to the album or already in it. ([9207356](https://github.com/gumnut-ai/photos-sdk-typescript/commit/92073568f89b3756ff7a14736ed2010921415621))
+* **albums:** `AlbumResponse` has a new `role` field, the caller's role in the album: `owner`, `collaborator`, `contributor` or `viewer`. For a library member it is at least their library role; in the Gumnut app, a role they hold on the album alone can raise it when listing albums. ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
+* **libraries:** `LibraryResponse` has a new `joined_album_count` field: for a `guest` library, the number of albums the caller joined in it, and `null` for every other role. ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
+
+### Documentation
+
+* **albums:** the `AlbumResponse.asset_count` doc comment now says it counts only live assets and excludes assets in trash, as described under API behavior below. ([9f90059](https://github.com/gumnut-ai/photos-sdk-typescript/commit/9f900596478e57b61533e8e802335dedab8c40da))
+* **users:** the `UserResponse.face_detection_preference` doc comment now describes the opt-in rule under API behavior below. The field itself is unchanged. ([502c43a](https://github.com/gumnut-ai/photos-sdk-typescript/commit/502c43aae06ce4f5e19c6ad58d2814232b856be1))
+* **libraries:** the `client.libraries.list()` and `client.albums.list()` doc comments describe guest libraries in the Gumnut app: the library list ends with a `guest` entry for each library the user reaches only through albums they joined, and `client.albums.list()` on one lists only the live albums they joined, so `state: 'trashed'` lists none. ([fce68c8](https://github.com/gumnut-ai/photos-sdk-typescript/commit/fce68c89001ebd40a7b5a96b60650c2562730a09))
+* **search:** the `client.search.search()` `query` doc comment now says to filter by uploader with `contributor_ids` rather than in the query text. ([8d624c4](https://github.com/gumnut-ai/photos-sdk-typescript/commit/8d624c47d7d8e5d5820bd1f2066a2376b4bb5138))
+* **assets, search:** the `person_ids` doc comments say the 200-ID limit counts repeated and comma-delimited values together, and the search methods now state the limit too (see API behavior below). ([33f3ce2](https://github.com/gumnut-ai/photos-sdk-typescript/commit/33f3ce2bd50421b8f707bee218921eb0b9898053))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `AlbumResponse.asset_count` now counts only the album's live assets. It goes down when a member is moved to trash and back up when it is restored; an album whose only assets are in trash reports 0.
+* `client.assets.create()` now looks for a duplicate before checking storage caps. Re-uploading a file whose bytes already exist in the target library returns the existing asset with 200 even when the library owner or the library is at its storage cap, so a retry of an upload that already reached the server succeeds. Any other upload at a storage cap is still refused with 507.
+* Automatic face detection now needs an explicit on preference. While `UserResponse.face_detection_preference` is `null` (not chosen yet), new photos are no longer detected automatically; it is also subject to regional availability. Existing faces and manual tagging are unaffected, and turning detection on later does not go back over photos skipped in the meantime.
+* `client.search.search()` and `client.search.searchAssets()` now throw `UnprocessableEntityError` (422) when `person_ids` has more than 200 distinct IDs, as `client.assets.list()`, `client.assets.counts()` and `client.assets.clusterByGeo()` already did. IDs are counted after splitting comma-delimited values and removing duplicates.
 
 ## [0.199.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.198.0...v0.199.0) (2026-12-04)
 
