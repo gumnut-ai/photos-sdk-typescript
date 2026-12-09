@@ -50,6 +50,12 @@ import {
   BodyUpdateParams,
 } from './resources/bodies';
 import {
+  ContributorListParams,
+  ContributorResponse,
+  ContributorResponsesCursorPage,
+  Contributors,
+} from './resources/contributors';
+import {
   EventGetParams,
   EventListParams,
   Events,
@@ -969,6 +975,10 @@ export class Gumnut {
    */
   people: API.People = new API.People(this);
   /**
+   * The users who uploaded a library's or an album's assets.
+   */
+  contributors: API.Contributors = new API.Contributors(this);
+  /**
    * Service health.
    */
   ping: API.Ping = new API.Ping(this);
@@ -1001,6 +1011,7 @@ Gumnut.Bodies = Bodies;
 Gumnut.Libraries = Libraries;
 Gumnut.OAuth = OAuth;
 Gumnut.People = People;
+Gumnut.Contributors = Contributors;
 Gumnut.Ping = Ping;
 Gumnut.Search = Search;
 Gumnut.Stacks = Stacks;
@@ -1147,6 +1158,13 @@ export declare namespace Gumnut {
     type PersonListParams as PersonListParams,
     type PersonBulkUpdatePeopleParams as PersonBulkUpdatePeopleParams,
     type PersonMergeParams as PersonMergeParams,
+  };
+
+  export {
+    Contributors as Contributors,
+    type ContributorResponse as ContributorResponse,
+    type ContributorResponsesCursorPage as ContributorResponsesCursorPage,
+    type ContributorListParams as ContributorListParams,
   };
 
   export { Ping as Ping, type PingGetResponse as PingGetResponse };

@@ -251,6 +251,16 @@ Methods:
 - <code title="post /api/people/bulk-update">client.people.<a href="./src/resources/people.ts">bulkUpdatePeople</a>({ ...params }) -> PersonBulkUpdatePeopleResponse</code>
 - <code title="post /api/people/{person_id}/merge">client.people.<a href="./src/resources/people.ts">merge</a>(personID, { ...params }) -> PersonResponse</code>
 
+# Contributors
+
+Types:
+
+- <code><a href="./src/resources/contributors.ts">ContributorResponse</a></code>
+
+Methods:
+
+- <code title="get /api/contributors">client.contributors.<a href="./src/resources/contributors.ts">list</a>({ ...params }) -> ContributorResponsesCursorPage</code>
+
 # Ping
 
 Types:

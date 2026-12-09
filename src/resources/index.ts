@@ -68,6 +68,12 @@ export {
   type BodyResponsesCursorPage,
 } from './bodies';
 export {
+  Contributors,
+  type ContributorResponse,
+  type ContributorListParams,
+  type ContributorResponsesCursorPage,
+} from './contributors';
+export {
   Events,
   type EventsResponse,
   type EventListParams,
