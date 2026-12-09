@@ -75,6 +75,9 @@ export class Albums extends APIResource {
    * Returns album metadata only — to list the assets inside an album, list assets
    * with `album_id`.
    *
+   * In the Gumnut app, for a `guest` library from the library list, only the live
+   * albums the user joined are listed, so `state=trashed` lists none.
+   *
    * **Pagination** is cursor-based: when `has_more` is true, pass the `id` of the
    * last album in `data` as `starting_after_id` to fetch the next page.
    */
@@ -152,6 +155,13 @@ export interface AlbumResponse {
    * trimmed and must not be blank.
    */
   name: string;
+
+  /**
+   * The caller's role in this album. For a library member it is at least their
+   * library role. In the Gumnut app, when listing albums, a role they hold on this
+   * album alone can raise it.
+   */
+  role: 'owner' | 'collaborator' | 'contributor' | 'viewer';
 
   /**
    * When this album was last updated

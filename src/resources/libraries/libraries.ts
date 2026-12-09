@@ -85,6 +85,10 @@ export class Libraries extends APIResource {
    *
    * By default trashed libraries are excluded. Pass `state=trashed` to list the
    * trash drawer (ordered by most recently trashed) or `state=all` for both.
+   *
+   * In the Gumnut app, the list also has a `guest` entry, after the others, for each
+   * library the user reaches only through albums they joined. API keys, OAuth tokens
+   * and MCP never get guest entries, and `state=trashed` never includes them.
    */
   list(
     query: LibraryListParams | null | undefined = {},
@@ -149,9 +153,9 @@ export interface LibraryResponse {
   id: string;
 
   /**
-   * Total number of assets in this library
+   * Total number of assets in this library. Null for `guest`.
    */
-  asset_count: number;
+  asset_count: number | null;
 
   /**
    * When this library was created
@@ -165,12 +169,16 @@ export interface LibraryResponse {
 
   owner: Shared.UserSummary;
 
-  role: 'owner' | 'viewer' | 'collaborator';
+  /**
+   * The caller's role in this library. `guest` marks a library the caller reaches
+   * only through albums they joined: they see those albums and nothing else in it.
+   */
+  role: 'owner' | 'viewer' | 'collaborator' | 'guest';
 
   /**
-   * Bytes of assets currently stored in this library
+   * Bytes of assets currently stored in this library. Null for `guest`.
    */
-  storage_used_bytes: number;
+  storage_used_bytes: number | null;
 
   /**
    * When this library was last updated
@@ -188,7 +196,14 @@ export interface LibraryResponse {
   description?: string | null;
 
   /**
-   * Maximum bytes this library may store, or null if no per-library limit applies
+   * For `guest`, the number of albums the caller joined in this library. Null for
+   * every other role.
+   */
+  joined_album_count?: number | null;
+
+  /**
+   * Maximum bytes this library may store, or null if no per-library limit applies.
+   * Null for `guest`.
    */
   storage_limit_bytes?: number | null;
 }
