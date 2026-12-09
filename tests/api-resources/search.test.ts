@@ -28,6 +28,7 @@ describe('resource search', () => {
           asset_id: 'asset_id',
           bbox: 'bbox',
           center: 'center',
+          contributor_ids: ['string', 'string'],
           include: ['string', 'string'],
           library_id: 'library_id',
           limit: 1,
@@ -75,6 +76,7 @@ describe('resource search', () => {
           asset_id: 'asset_id',
           bbox: 'bbox',
           center: 'center',
+          contributor_ids: ['string'],
           image: await toFile(Buffer.from('Example data'), 'README.md'),
           library_id: 'library_id',
           limit: 1,
@@ -100,6 +102,7 @@ describe('resource search', () => {
     expect(options?.method).toBe('POST');
     expect(options?.body).toBeInstanceOf(FormData);
     const form = options?.body as FormData;
+    expect(form.getAll('contributor_ids')).toEqual(['string']);
     expect(form.getAll('person_ids')).toEqual(['string']);
     expect(form.getAll('ratings')).toEqual(['0']);
     expect(form.get('image')).toBeInstanceOf(File);

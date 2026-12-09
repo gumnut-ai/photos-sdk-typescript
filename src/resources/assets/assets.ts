@@ -93,14 +93,15 @@ export class Assets extends APIResource {
   /**
    * Returns a paginated list of assets ordered by local capture time (or trash time
    * for trashed assets), newest first by default, optionally filtered by album,
-   * person, rating, media type, date range, geographic area, or asset ID.
+   * person, contributor, rating, media type, date range, geographic area, or asset
+   * ID.
    *
    * **Location filtering is by coordinate:** pass a radius (`center` + `radius`) or
    * a bounding box (`bbox`) to restrict results to a geographic area. The two modes
    * are mutually exclusive. To count geotagged assets in each area of a map viewport
    * rather than list them, cluster assets by map location instead.
    *
-   * Album and person filters compose using AND.
+   * Album, person, and contributor filters compose using AND.
    *
    * Does not filter by image content, place name, or caption text; search assets for
    * those. To fetch specific known assets, pass their IDs as `ids`.
@@ -197,8 +198,8 @@ export class Assets extends APIResource {
    * The result is a single un-paginated list capped at 1000 cells; a viewport that
    * is too dense at the given `cell_size` returns 422 (coarsen `cell_size` or zoom
    * in). To list the individual assets behind a cell, list assets with a tighter
-   * bounding box and the same filters. Album and person filters compose using AND.
-   * Rating and media type can further restrict the cluster.
+   * bounding box and the same filters. Album, person, and contributor filters
+   * compose using AND. Rating and media type can further restrict the cluster.
    *
    * @example
    * ```ts
@@ -219,8 +220,8 @@ export class Assets extends APIResource {
    * Counts assets bucketed by time period, to summarize a library (or a filtered
    * slice) without paging through the full timeline. Returns one row per bucket,
    * newest-first by default or oldest-first when `order=asc`, with optional
-   * filtering by album, album membership, people, rating, media type, date range,
-   * location, or trash state.
+   * filtering by album, album membership, people, contributor, rating, media type,
+   * date range, location, or trash state.
    *
    * To list the assets within a bucket, list assets with the same filters and a
    * `local_datetime_after` / `local_datetime_before` window matching the bucket.
@@ -526,6 +527,16 @@ export interface AssetResponse {
    * requested but the asset has none.
    */
   bodies?: Array<BodiesAPI.BodyResponse> | null;
+
+  /**
+   * ID of the user who uploaded this asset, or `null` when no uploader is recorded:
+   * the asset predates upload attribution, or the uploader's user record was
+   * removed. A deleted account is deactivated and keeps its ID. Resolve display
+   * names with the library's contributor list; an ID with no entry there (a
+   * deactivated account, or one with no live uploads in that scope) has no display
+   * name to show.
+   */
+  contributor_id?: string | null;
 
   /**
    * AI-generated description of the asset's content, quality, and composition. null
@@ -1047,6 +1058,15 @@ export interface AssetListParams extends CursorPageParams {
   center?: string | null;
 
   /**
+   * Return only assets uploaded by any of these users (a union: each asset has one
+   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+   * library's contributor list; an ID that matches no contributor adds no assets.
+   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+   * in one value.
+   */
+  contributor_ids?: Array<string> | null;
+
+  /**
    * Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
    * Accepts multiple `ids=` query params or a single comma-delimited value (e.g.,
    * `ids=asset_1,asset_2`). Combines with other filters (album_id, person_ids,
@@ -1309,6 +1329,15 @@ export interface AssetClusterByGeoParams {
   album_id?: string | null;
 
   /**
+   * Return only assets uploaded by any of these users (a union: each asset has one
+   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+   * library's contributor list; an ID that matches no contributor adds no assets.
+   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+   * in one value.
+   */
+  contributor_ids?: Array<string> | null;
+
+  /**
    * Library to cluster assets from. Optional if the user has a single live
    * (non-trashed) library; required when they have multiple.
    */
@@ -1402,6 +1431,15 @@ export interface AssetCountsParams {
    * Mutually exclusive with `bbox`.
    */
   center?: string | null;
+
+  /**
+   * Return only assets uploaded by any of these users (a union: each asset has one
+   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+   * library's contributor list; an ID that matches no contributor adds no assets.
+   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+   * in one value.
+   */
+  contributor_ids?: Array<string> | null;
 
   /**
    * Calendar period to use for each count bucket.

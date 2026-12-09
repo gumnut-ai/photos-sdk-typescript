@@ -16,12 +16,12 @@ export class Search extends APIResource {
    * structured filters. To browse by structured filters without search text or an
    * image, list assets instead.
    *
-   * Typed filters narrow results by album, person, rating, media type, date, or
-   * location. There is no typed camera or place-name filter — those terms go in the
-   * free-text `query`, which matches metadata text as well as what's visible in the
-   * photo. Indexed videos can match visible content in their stored display frame,
-   * as well as text (file name, metadata, and person or album names). Search does
-   * not analyze audio, motion, or the full clip.
+   * Typed filters narrow results by album, person, contributor, rating, media type,
+   * date, or location. There is no typed camera or place-name filter — those terms
+   * go in the free-text `query`, which matches metadata text as well as what's
+   * visible in the photo. Indexed videos can match visible content in their stored
+   * display frame, as well as text (file name, metadata, and person or album names).
+   * Search does not analyze audio, motion, or the full clip.
    *
    * **Location filtering is by coordinate,** in two mutually-exclusive modes: a
    * radius (`center` + `radius`) or a bounding box (`bbox`).
@@ -141,6 +141,15 @@ export interface SearchSearchParams {
    * Mutually exclusive with `bbox`.
    */
   center?: string | null;
+
+  /**
+   * Return only assets uploaded by any of these users (a union: each asset has one
+   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
+   * library's contributor list; an ID that matches no contributor adds no assets.
+   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
+   * in one value.
+   */
+  contributor_ids?: Array<string> | null;
 
   /**
    * Opt-in expansion fields. Supported values: `metadata` (camera/EXIF/GPS and
@@ -301,6 +310,15 @@ export interface SearchSearchAssetsParams {
    * `radius`. Mutually exclusive with `bbox`.
    */
   center?: string | null;
+
+  /**
+   * Body param: Return only assets uploaded by any of these users (a union: each
+   * asset has one uploader). Pass an asset's `contributor_id`, or the `id` of an
+   * entry in the library's contributor list; an ID that matches no contributor adds
+   * no assets. Accepts up to 200 IDs, as repeated `contributor_ids` values or
+   * comma-delimited in one value.
+   */
+  contributor_ids?: Array<string> | null;
 
   /**
    * Body param: Image to search by; finds visually similar photos. When `query` is
