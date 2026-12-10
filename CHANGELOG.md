@@ -1,5 +1,34 @@
 # Changelog
 
+## [0.201.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.200.0...v0.201.0) (2026-12-10)
+
+### ⚠ BREAKING CHANGES
+
+* **assets, search:** the `contributor_ids` parameter, added in 0.200.0, is removed from `client.assets.list()`, `client.assets.counts()`, `client.assets.clusterByGeo()`, `client.search.search()` and `client.search.searchAssets()`. Use the new singular `contributor_id` instead (see Features): an asset has one uploader, so the filter takes one user ID, like `album_id`. TypeScript now reports passing `contributor_ids` as a type error. ([e027f34](https://github.com/gumnut-ai/photos-sdk-typescript/commit/e027f34d84aa7d9f078b75fdeb0692bd9ab8f732))
+* **people, assets:** `PersonResponse.is_favorite` is now `boolean | null`, and `FileDataResponse.device_id` and `FileDataResponse.device_asset_id` are now `string | null`. They are `null` for a caller who reaches the person or asset only through a shared album (in the Gumnut app, a `guest` library). Type checkers flag code that uses them without checking for `null`. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+
+### Features
+
+* **albums:** new `client.albums.link` methods manage an album's shared link. `retrieve()` returns the link: anyone who can read the album gets it while it is on and unexpired, and people who manage the album's sharing get it in any state, with its `settings`. `create()` creates it (on, adding photos allowed, no expiry), or returns the existing link unchanged. `update()` turns it on or off with `link_enabled`, allows adding photos with `add_photos_enabled`, and sets or removes `expires_at`; turning it off and on keeps its URL. `reset()` gives it a new URL: the old one stops working at once, and people who already joined keep their access. `preview()` and `join()` take the `secret` from the link's URL fragment: `preview()` returns the album, its library and the role joining would give, and `join()` admits the caller, or returns their unchanged access, so retrying is safe. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **albums:** new `client.albums.members` methods manage who has joined an album. `list()`, for people who manage the album's sharing, returns each member's album `role`, its `role_source`, their `library_role` and the number of live photos and videos they added, as an `AlbumMemberResponsesCursorPage` that pages on `starting_after_id`, so `for await` iterates every member. `update(userID, { album_id, role_source, role })` sets a member's role by hand (`role_source: 'manual'` with a `role`), or sets it back to following the link (`role_source: 'link'`). `remove(userID, { album_id })` ends a member's access; pass `reset_link: true` to also give the link a new URL, since a removed member could otherwise rejoin with it. `leave()` ends the caller's own membership, and `stopSharing()` removes every member, turns the link off and gives it a new URL in one step. Removing or leaving again changes nothing, and none of these change anyone's library access. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **albums:** the `client.albums.link` and `client.albums.members` methods need a first-party Gumnut app session. API keys and delegated OAuth access tokens can't call them: the API rejects them with 403, which the SDK throws as `PermissionDeniedError`. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **assets, search:** `client.assets.list()`, `client.assets.counts()`, `client.assets.clusterByGeo()`, `client.search.search()` and `client.search.searchAssets()` take a new optional `contributor_id` parameter that returns only assets uploaded by that user. Pass an asset's `contributor_id` or the `id` of a `client.contributors.list()` entry, not a name; an ID that matches no contributor returns no assets. ([e027f34](https://github.com/gumnut-ai/photos-sdk-typescript/commit/e027f34d84aa7d9f078b75fdeb0692bd9ab8f732))
+
+### Documentation
+
+* **people:** the `client.people.list()` `album_id` doc comment now says that each person's `asset_count`, and the `asset_count_*` sorts, count only the album's photos (see API behavior below). ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **people:** the `PersonResponse.is_hidden` and `PersonResponse.thumbnail_face_id` doc comments describe what a caller who reaches people only through a shared album gets: hidden people are never returned to them, and `thumbnail_face_id` is `null` unless that face is on a photo in the album being listed. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **albums:** the `AlbumResponse.role` doc comment now says that in the Gumnut app, a role the caller holds on the album alone can raise it when fetching an album, not only when listing albums. ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **contributors:** the `client.contributors.list()` doc comment now says to pass an entry's `id` as `contributor_id`, and the `client.search.search()` `query` doc comment says to filter by uploader with `contributor_id` rather than in the query text. ([e027f34](https://github.com/gumnut-ai/photos-sdk-typescript/commit/e027f34d84aa7d9f078b75fdeb0692bd9ab8f732))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* `client.people.list()` with `album_id` now counts only that album's photos in each person's `asset_count` and in the `asset_count_*` sorts, for every caller.
+* In the Gumnut app, someone who joined a shared album but has no access to its library can now read that album's photos, people and contributors. They get the narrowed values described above.
+* The API no longer accepts `contributor_ids`. Upgrade to this release and pass `contributor_id` instead.
+
 ## [0.200.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.199.0...v0.200.0) (2026-12-09)
 
 ### ⚠ BREAKING CHANGES
