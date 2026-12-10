@@ -1058,13 +1058,11 @@ export interface AssetListParams extends CursorPageParams {
   center?: string | null;
 
   /**
-   * Return only assets uploaded by any of these users (a union: each asset has one
-   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-   * library's contributor list; an ID that matches no contributor adds no assets.
-   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-   * in one value.
+   * Return only assets uploaded by this user — an asset's `contributor_id` or the
+   * `id` of an entry in the library's contributor list, not a name. An ID that
+   * matches no contributor returns no assets.
    */
-  contributor_ids?: Array<string> | null;
+  contributor_id?: string | null;
 
   /**
    * Look up specific assets by ID (max 200; each ID has the `asset_` prefix).
@@ -1329,13 +1327,11 @@ export interface AssetClusterByGeoParams {
   album_id?: string | null;
 
   /**
-   * Return only assets uploaded by any of these users (a union: each asset has one
-   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-   * library's contributor list; an ID that matches no contributor adds no assets.
-   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-   * in one value.
+   * Return only assets uploaded by this user — an asset's `contributor_id` or the
+   * `id` of an entry in the library's contributor list, not a name. An ID that
+   * matches no contributor returns no assets.
    */
-  contributor_ids?: Array<string> | null;
+  contributor_id?: string | null;
 
   /**
    * Library to cluster assets from. Optional if the user has a single live
@@ -1433,13 +1429,11 @@ export interface AssetCountsParams {
   center?: string | null;
 
   /**
-   * Return only assets uploaded by any of these users (a union: each asset has one
-   * uploader). Pass an asset's `contributor_id`, or the `id` of an entry in the
-   * library's contributor list; an ID that matches no contributor adds no assets.
-   * Accepts up to 200 IDs, as repeated `contributor_ids` values or comma-delimited
-   * in one value.
+   * Return only assets uploaded by this user — an asset's `contributor_id` or the
+   * `id` of an entry in the library's contributor list, not a name. An ID that
+   * matches no contributor returns no assets.
    */
-  contributor_ids?: Array<string> | null;
+  contributor_id?: string | null;
 
   /**
    * Calendar period to use for each count bucket.

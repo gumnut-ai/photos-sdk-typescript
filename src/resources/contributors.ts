@@ -11,9 +11,8 @@ export class Contributors extends APIResource {
   /**
    * Lists the users who uploaded a library's live assets, or the live assets in one
    * album, each with the number of those assets and a display name. Use it to name
-   * an asset's `contributor_id`, and to offer a contributor filter: pass entries'
-   * `id`s in `contributor_ids` when listing, counting, clustering or searching
-   * assets.
+   * an asset's `contributor_id`, and to offer a contributor filter: pass an entry's
+   * `id` as `contributor_id` when listing, counting, clustering or searching assets.
    *
    * Ordered by `asset_count`, highest first. Only active accounts with live uploads
    * in the requested scope are listed, so a `contributor_id` with no entry here has
