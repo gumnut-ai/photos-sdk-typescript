@@ -176,12 +176,15 @@ export interface PersonResponse {
   created_at: string;
 
   /**
-   * Whether this person is marked as a favorite
+   * Whether this person is marked as a favorite. Null for a caller who reaches it
+   * only through a shared album (in the Gumnut app, a `guest` library).
    */
-  is_favorite: boolean;
+  is_favorite: boolean | null;
 
   /**
-   * Whether this person should be hidden from the UI
+   * Whether this person should be hidden from the UI. Hidden people are never
+   * returned to a caller who reaches it only through a shared album (in the Gumnut
+   * app, a `guest` library).
    */
   is_hidden: boolean;
 
@@ -221,7 +224,9 @@ export interface PersonResponse {
   name?: string | null;
 
   /**
-   * ID of the face resource used as this person's thumbnail
+   * ID of the face resource used as this person's thumbnail. For a caller who
+   * reaches it only through a shared album (in the Gumnut app, a `guest` library),
+   * null unless that face is on a photo in the album being listed.
    */
   thumbnail_face_id?: string | null;
 }
@@ -311,7 +316,9 @@ export interface PersonUpdateParams {
 export interface PersonListParams extends CursorPageParams {
   /**
    * Return only people who appear in at least one asset of this album, by a face or
-   * a body linked to them. Useful for 'who is in this album?'.
+   * a body linked to them. Useful for 'who is in this album?'. Each person's
+   * `asset_count`, and the `asset_count_*` sorts, then count only the album's
+   * photos.
    */
   album_id?: string | null;
 

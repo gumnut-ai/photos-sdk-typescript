@@ -562,9 +562,10 @@ export interface AssetResponse {
    * File/provenance scalars describing the uploaded _file_ (not its content).
    *
    * Returned only when requested via `include=file_data`; the whole object is `null`
-   * otherwise. When present, every field carries its real value — `checksum_sha1` is
-   * the lone exception (`null` for legacy rows that never had a SHA-1). This nested
-   * object is the home for the file/provenance group.
+   * otherwise. When present, every field carries its real value, except that
+   * `checksum_sha1` is `null` for legacy rows that never had a SHA-1 and the device
+   * identifiers are `null` for a shared-album guest. This nested object is the home
+   * for the file/provenance group.
    */
   file_data?: FileDataResponse | null;
 
@@ -627,9 +628,10 @@ export interface AssetResponse {
  * File/provenance scalars describing the uploaded _file_ (not its content).
  *
  * Returned only when requested via `include=file_data`; the whole object is `null`
- * otherwise. When present, every field carries its real value — `checksum_sha1` is
- * the lone exception (`null` for legacy rows that never had a SHA-1). This nested
- * object is the home for the file/provenance group.
+ * otherwise. When present, every field carries its real value, except that
+ * `checksum_sha1` is `null` for legacy rows that never had a SHA-1 and the device
+ * identifiers are `null` for a shared-album guest. This nested object is the home
+ * for the file/provenance group.
  */
 export interface FileDataResponse {
   /**
@@ -639,14 +641,17 @@ export interface FileDataResponse {
   checksum: string;
 
   /**
-   * Original asset identifier from the device that uploaded this asset.
+   * Original asset identifier from the device that uploaded this asset. Null for a
+   * caller who reaches it only through a shared album (in the Gumnut app, a `guest`
+   * library).
    */
-  device_asset_id: string;
+  device_asset_id: string | null;
 
   /**
-   * Identifier of the device that uploaded this asset.
+   * Identifier of the device that uploaded this asset. Null for a caller who reaches
+   * it only through a shared album (in the Gumnut app, a `guest` library).
    */
-  device_id: string;
+  device_id: string | null;
 
   /**
    * When the file was created on the uploading device.

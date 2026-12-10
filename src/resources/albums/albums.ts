@@ -11,6 +11,28 @@ import {
   AssetsAssociationRemoveResponse,
   AssetsAssociations,
 } from './assets-associations';
+import * as LinkAPI from './link';
+import {
+  AlbumLinkJoinResponse,
+  AlbumLinkPreviewResponse,
+  AlbumLinkResponse,
+  AlbumLinkSettings,
+  Link,
+  LinkJoinParams,
+  LinkPreviewParams,
+  LinkUpdateParams,
+} from './link';
+import * as MembersAPI from './members';
+import {
+  AlbumMemberPage,
+  AlbumMemberResponse,
+  AlbumMemberResponsesCursorPage,
+  AlbumMembershipResponse,
+  MemberListParams,
+  MemberRemoveParams,
+  MemberUpdateParams,
+  Members,
+} from './members';
 import { APIPromise } from '../../core/api-promise';
 import { CursorPage, type CursorPageParams, PagePromise } from '../../core/pagination';
 import { RequestOptions } from '../../internal/request-options';
@@ -23,6 +45,8 @@ export class Albums extends APIResource {
   assetsAssociations: AssetsAssociationsAPI.AssetsAssociations = new AssetsAssociationsAPI.AssetsAssociations(
     this._client,
   );
+  link: LinkAPI.Link = new LinkAPI.Link(this._client);
+  members: MembersAPI.Members = new MembersAPI.Members(this._client);
 
   /**
    * Creates an empty album, or reuses a matching album without changing it. The API
@@ -158,8 +182,8 @@ export interface AlbumResponse {
 
   /**
    * The caller's role in this album. For a library member it is at least their
-   * library role. In the Gumnut app, when listing albums, a role they hold on this
-   * album alone can raise it.
+   * library role. In the Gumnut app, when listing or fetching albums, a role they
+   * hold on this album alone can raise it.
    */
   role: 'owner' | 'collaborator' | 'contributor' | 'viewer';
 
@@ -283,6 +307,8 @@ export interface AlbumListParams extends CursorPageParams {
 }
 
 Albums.AssetsAssociations = AssetsAssociations;
+Albums.Link = Link;
+Albums.Members = Members;
 
 export declare namespace Albums {
   export {
@@ -302,5 +328,27 @@ export declare namespace Albums {
     type AssetsAssociationRemoveResponse as AssetsAssociationRemoveResponse,
     type AssetsAssociationAddParams as AssetsAssociationAddParams,
     type AssetsAssociationRemoveParams as AssetsAssociationRemoveParams,
+  };
+
+  export {
+    Link as Link,
+    type AlbumLinkJoinResponse as AlbumLinkJoinResponse,
+    type AlbumLinkPreviewResponse as AlbumLinkPreviewResponse,
+    type AlbumLinkResponse as AlbumLinkResponse,
+    type AlbumLinkSettings as AlbumLinkSettings,
+    type LinkUpdateParams as LinkUpdateParams,
+    type LinkJoinParams as LinkJoinParams,
+    type LinkPreviewParams as LinkPreviewParams,
+  };
+
+  export {
+    Members as Members,
+    type AlbumMemberPage as AlbumMemberPage,
+    type AlbumMemberResponse as AlbumMemberResponse,
+    type AlbumMembershipResponse as AlbumMembershipResponse,
+    type AlbumMemberResponsesCursorPage as AlbumMemberResponsesCursorPage,
+    type MemberUpdateParams as MemberUpdateParams,
+    type MemberListParams as MemberListParams,
+    type MemberRemoveParams as MemberRemoveParams,
   };
 }

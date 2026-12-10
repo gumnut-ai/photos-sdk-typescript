@@ -114,6 +114,40 @@ Methods:
 - <code title="post /api/albums/{album_id}/assets">client.albums.assetsAssociations.<a href="./src/resources/albums/assets-associations.ts">add</a>(albumID, { ...params }) -> AssetsAssociationAddResponse</code>
 - <code title="delete /api/albums/{album_id}/assets">client.albums.assetsAssociations.<a href="./src/resources/albums/assets-associations.ts">remove</a>(albumID, { ...params }) -> AssetsAssociationRemoveResponse</code>
 
+## Link
+
+Types:
+
+- <code><a href="./src/resources/albums/link.ts">AlbumLinkJoinResponse</a></code>
+- <code><a href="./src/resources/albums/link.ts">AlbumLinkPreviewResponse</a></code>
+- <code><a href="./src/resources/albums/link.ts">AlbumLinkResponse</a></code>
+- <code><a href="./src/resources/albums/link.ts">AlbumLinkSettings</a></code>
+
+Methods:
+
+- <code title="post /api/albums/{album_id}/link">client.albums.link.<a href="./src/resources/albums/link.ts">create</a>(albumID) -> AlbumLinkResponse</code>
+- <code title="get /api/albums/{album_id}/link">client.albums.link.<a href="./src/resources/albums/link.ts">retrieve</a>(albumID) -> AlbumLinkResponse</code>
+- <code title="patch /api/albums/{album_id}/link">client.albums.link.<a href="./src/resources/albums/link.ts">update</a>(albumID, { ...params }) -> AlbumLinkResponse</code>
+- <code title="post /api/albums/{album_id}/link/join">client.albums.link.<a href="./src/resources/albums/link.ts">join</a>(albumID, { ...params }) -> AlbumLinkJoinResponse</code>
+- <code title="post /api/albums/{album_id}/link/preview">client.albums.link.<a href="./src/resources/albums/link.ts">preview</a>(albumID, { ...params }) -> AlbumLinkPreviewResponse</code>
+- <code title="post /api/albums/{album_id}/link/reset">client.albums.link.<a href="./src/resources/albums/link.ts">reset</a>(albumID) -> AlbumLinkResponse</code>
+
+## Members
+
+Types:
+
+- <code><a href="./src/resources/albums/members.ts">AlbumMemberPage</a></code>
+- <code><a href="./src/resources/albums/members.ts">AlbumMemberResponse</a></code>
+- <code><a href="./src/resources/albums/members.ts">AlbumMembershipResponse</a></code>
+
+Methods:
+
+- <code title="patch /api/albums/{album_id}/members/{user_id}">client.albums.members.<a href="./src/resources/albums/members.ts">update</a>(userID, { ...params }) -> AlbumMembershipResponse</code>
+- <code title="get /api/albums/{album_id}/members">client.albums.members.<a href="./src/resources/albums/members.ts">list</a>(albumID, { ...params }) -> AlbumMemberResponsesCursorPage</code>
+- <code title="post /api/albums/{album_id}/leave">client.albums.members.<a href="./src/resources/albums/members.ts">leave</a>(albumID) -> void</code>
+- <code title="delete /api/albums/{album_id}/members/{user_id}">client.albums.members.<a href="./src/resources/albums/members.ts">remove</a>(userID, { ...params }) -> void</code>
+- <code title="post /api/albums/{album_id}/stop-sharing">client.albums.members.<a href="./src/resources/albums/members.ts">stopSharing</a>(albumID) -> void</code>
+
 # AlbumAssets
 
 Types:
