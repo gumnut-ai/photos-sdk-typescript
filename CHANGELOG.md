@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.201.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.200.0...v0.201.0) (2026-12-10)
+
+
+### Features
+
+* **api:** api update ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+* **api:** api update ([e027f34](https://github.com/gumnut-ai/photos-sdk-typescript/commit/e027f34d84aa7d9f078b75fdeb0692bd9ab8f732))
+* **api:** api update ([48e74e4](https://github.com/gumnut-ai/photos-sdk-typescript/commit/48e74e420bccd869b73e971ce50c04db8b94d5cb))
+* **api:** api update ([bd0ab66](https://github.com/gumnut-ai/photos-sdk-typescript/commit/bd0ab667c5fe25f9389a84aa58d16819348266a8))
+* **api:** map album link and member methods ([6121589](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6121589d02f9b11c52ba0fb8e972f89fc47c1e12))
+
 ## [0.200.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.199.0...v0.200.0) (2026-12-09)
 
 ### ⚠ BREAKING CHANGES
