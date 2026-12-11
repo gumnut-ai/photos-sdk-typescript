@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.202.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.201.0...v0.202.0) (2026-12-11)
+
+### Documentation
+
+* **assets:** the `album_id` docstring of `client.assets.create()` now says that in a first-party Gumnut app session, an album Contributor or Collaborator can upload into the album without write access to its library, and that `library_id` must then name the album's library. ([7991b1c](https://github.com/gumnut-ai/photos-sdk-typescript/commit/7991b1c1d1ee308a9dad8aa09f69cddbe6f85478))
+
+### API behavior
+
+These come from the API, not this release, and apply to every SDK version:
+
+* Uploading into an album through `client.assets.create()` with an API key or delegated OAuth token is unchanged: it still needs write access to the album's library.
+
 ## [0.201.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.200.0...v0.201.0) (2026-12-10)
 
 ### ⚠ BREAKING CHANGES
