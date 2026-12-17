@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.203.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.202.0...v0.203.0) (2026-12-17)
+
+
+### Features
+
+* **api:** api update ([3a7c455](https://github.com/gumnut-ai/photos-sdk-typescript/commit/3a7c4552b6ec898a0bf0b2e634ead8a217c82efb))
+* **api:** api update ([8812130](https://github.com/gumnut-ai/photos-sdk-typescript/commit/88121307332457f6187326f3742265d6133392ed))
+* **api:** api update ([2f25373](https://github.com/gumnut-ai/photos-sdk-typescript/commit/2f25373fa083b9915f16049a562da639dbb8f641))
+* **api:** api update ([b8d7df9](https://github.com/gumnut-ai/photos-sdk-typescript/commit/b8d7df9a45186abaf5c009daf560ff465b29fd9c))
+* **api:** api update ([5f12af9](https://github.com/gumnut-ai/photos-sdk-typescript/commit/5f12af9129e7b0bf9b3ee7d3a96f884be2bcdd73))
+* **api:** api update ([82e3573](https://github.com/gumnut-ai/photos-sdk-typescript/commit/82e3573486fe6f86b8e25bd29ead0404e4981da9))
+
+
+### Chores
+
+* **deps:** update stlc generator dependencies ([2edc31f](https://github.com/gumnut-ai/photos-sdk-typescript/commit/2edc31ff8ec3b4947a3a27fcdb90709b269295fe))
+
 ## [0.202.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.201.0...v0.202.0) (2026-12-11)
 
 ### Documentation
