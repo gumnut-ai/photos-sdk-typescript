@@ -2,21 +2,24 @@
 
 ## [0.204.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.203.0...v0.204.0) (2026-12-17)
 
+### Documentation
 
-### Features
+The TypeScript comments now explain how asset exclusions affect automatic backups. The SDK methods, parameters and runtime behavior are unchanged. ([6a0956d](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6a0956d55aed7a08c4fb938fe410bba0c9716642))
 
-* **api:** api update ([6a0956d](https://github.com/gumnut-ai/photos-sdk-typescript/commit/6a0956d55aed7a08c4fb938fe410bba0c9716642))
+* **Permanent deletion** — Gumnut may retain the original file’s SHA-256 checksum and removal reason so backups can skip identical files. The exclusion lasts until the original is added back or the library is permanently deleted.
+* **Moves** — Moving an original may leave an exclusion in the source library and clears any matching exclusion in the destination.
+* **Checks and uploads** — `client.assets.checkExistence()` returns matching asset exclusions for SHA-256 checks. With `respect_exclusions: true`, `client.assets.create()` raises `Gumnut.ConflictError` (HTTP 409) when the original matches an exclusion in the destination library. For an intentional upload, omit the flag or pass `false` to clear the exclusion on success.
 
 ## [0.203.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.202.0...v0.203.0) (2026-12-17)
 
 ### Features
 
-* **assets:** `client.assets.checkExistence({ library_id, checksums })` now exposes an optional `exclusions` list alongside `assets`. Match each exclusion by its base64-encoded SHA-256 `checksum`, regardless of order. Only the library owner receives the optional `reason` (`'moved_out'` or `'deleted'`). An empty list means no exclusions matched. A missing field means exclusions were unchecked, as with SHA-1 and device ID lookups or older servers. ([3a7c455](https://github.com/gumnut-ai/photos-sdk-typescript/commit/3a7c4552b6ec898a0bf0b2e634ead8a217c82efb))
-* **assets:** pass `respect_exclusions: true` to `client.assets.create()` for automatic backups. In a library with backup exclusions enabled, the API can reject an excluded original even if it was removed after the existence check. Skip the file without retrying when you catch a `Gumnut.ConflictError` (HTTP 409) with `error.code === 'backup_excluded'`. Other conflicts can have different causes. Omit the flag or pass `false` for an intentional upload that adds the original back and clears its exclusion on success. ([8812130](https://github.com/gumnut-ai/photos-sdk-typescript/commit/88121307332457f6187326f3742265d6133392ed))
+* **assets:** `client.assets.checkExistence({ library_id, checksums })` now returns matching asset exclusions in the optional `exclusions` list alongside `assets`. Match each exclusion by its base64-encoded SHA-256 `checksum`, regardless of order. Only the library owner receives the optional `reason` (`'moved_out'` or `'deleted'`). An empty list means no exclusions matched. A missing field means exclusions were unchecked, as with SHA-1 and device ID lookups or older servers. ([3a7c455](https://github.com/gumnut-ai/photos-sdk-typescript/commit/3a7c4552b6ec898a0bf0b2e634ead8a217c82efb))
+* **assets:** pass `respect_exclusions: true` to `client.assets.create()` for automatic backups. The API can still reject a file removed after the existence check. Skip the file without retrying when you catch a `Gumnut.ConflictError` (HTTP 409) with `error.code === 'backup_excluded'`. Other conflicts can have different causes. Omit the flag or pass `false` for an intentional upload that adds the original back and clears its exclusion on success. ([8812130](https://github.com/gumnut-ai/photos-sdk-typescript/commit/88121307332457f6187326f3742265d6133392ed))
 
 ### Documentation
 
-* **assets:** the comments for `move()`, `trash()`, `delete()`, `deleteList()` and `emptyTrash()` explain when a library with backup exclusions enabled remembers a removal. Moving an original out or permanently deleting it creates an exclusion. Moving it back clears the matching exclusion. Assets still in Trash appear in `assets` on existence checks. ([8812130](https://github.com/gumnut-ai/photos-sdk-typescript/commit/88121307332457f6187326f3742265d6133392ed))
+* **assets:** the comments for `move()`, `trash()`, `delete()`, `deleteList()` and `emptyTrash()` explain how removals affect automatic backup. Moving an original out or permanently deleting it creates an exclusion. Moving it back clears the matching exclusion. Assets still in Trash appear in `assets` on existence checks. ([8812130](https://github.com/gumnut-ai/photos-sdk-typescript/commit/88121307332457f6187326f3742265d6133392ed))
 
 ### Chores
 
