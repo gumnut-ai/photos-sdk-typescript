@@ -177,7 +177,9 @@ export class Assets extends APIResource {
   /**
    * Checks which assets exist in the user's library based on checksums or device
    * identifiers. Provide exactly one of: checksums, checksum_sha1s, or (deviceId AND
-   * deviceAssetIds). List parameters are limited to 5000 items.
+   * deviceAssetIds). List parameters are limited to 5000 items. SHA-256 checks also
+   * return matching backup exclusions in the same library. Match by checksum,
+   * regardless of list order. Only the library owner receives removal reasons.
    *
    * @example
    * ```ts
@@ -427,9 +429,34 @@ export namespace AssetCountResponse {
  */
 export interface AssetExistenceResponse {
   /**
-   * List of assets matching the query criteria
+   * Matching assets, including those in Trash
    */
   assets: Array<AssetLiteResponse>;
+
+  /**
+   * Matching exclusions for a SHA-256 check. An empty list means none matched.
+   * Omitted for SHA-1 and device identifiers. A missing field means exclusions were
+   * not checked.
+   */
+  exclusions?: Array<AssetExistenceResponse.Exclusion>;
+}
+
+export namespace AssetExistenceResponse {
+  /**
+   * A requested original excluded from automatic backup to this library.
+   */
+  export interface Exclusion {
+    /**
+     * Base64-encoded SHA-256 of the excluded original
+     */
+    checksum: string;
+
+    /**
+     * Last removal from this library. Only the current library owner receives this
+     * field.
+     */
+    reason?: 'moved_out' | 'deleted';
+  }
 }
 
 /**
