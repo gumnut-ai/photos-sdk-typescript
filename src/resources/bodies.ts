@@ -156,8 +156,10 @@ export interface BodyRetrieveParams {
   include?: Array<string> | null;
 
   /**
-   * Library the body belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library the body belongs to. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 }
@@ -170,8 +172,10 @@ export interface BodyUpdateParams {
   person_id: string | null;
 
   /**
-   * Query param: Library the body belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Query param: Library the body belongs to. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }
@@ -198,8 +202,10 @@ export interface BodyListParams extends CursorPageParams {
   include?: Array<string> | null;
 
   /**
-   * Library to list from. Optional if the user has a single live (non-trashed)
-   * library; required when they have multiple.
+   * Library to list from. With all-library scope, this ID is optional for a single
+   * live (non-trashed) library and required for multiple live libraries. With a
+   * credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -211,8 +217,10 @@ export interface BodyListParams extends CursorPageParams {
 
 export interface BodyDeleteParams {
   /**
-   * Library the body belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library the body belongs to. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 }

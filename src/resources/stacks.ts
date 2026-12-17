@@ -209,8 +209,10 @@ export interface StackCreateStackParams {
   asset_ids: Array<string>;
 
   /**
-   * Library to create the stack in. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library to create the stack in. With all-library scope, this ID is optional for
+   * a single live (non-trashed) library and required for multiple live libraries.
+   * With a credential restricted to selected libraries, always pass an allowed ID or
+   * the request returns 403.
    */
   library_id?: string | null;
 
@@ -238,8 +240,10 @@ export interface StackListStacksParams extends CursorPageParams {
   include?: Array<string> | null;
 
   /**
-   * Library to list stacks from. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library to list stacks from. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 

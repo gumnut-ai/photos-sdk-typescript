@@ -64,8 +64,10 @@ export interface ContributorListParams extends CursorPageParams {
   album_id?: string | null;
 
   /**
-   * Library whose contributors to list. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library whose contributors to list. With all-library scope, this ID is optional
+   * for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }

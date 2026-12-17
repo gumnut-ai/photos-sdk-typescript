@@ -168,8 +168,10 @@ export interface SearchSearchParams {
   include?: Array<string> | null;
 
   /**
-   * Library to search. Optional if the user has a single live (non-trashed) library;
-   * required when they have multiple.
+   * Library to search. With all-library scope, this ID is optional for a single live
+   * (non-trashed) library and required for multiple live libraries. With a
+   * credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -325,8 +327,10 @@ export interface SearchSearchAssetsParams {
   image?: Uploadable | null;
 
   /**
-   * Body param: Library to search. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Body param: Library to search. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 

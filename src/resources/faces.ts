@@ -227,8 +227,10 @@ export interface FaceCreateParams {
   bounding_box: FaceCreateParams.BoundingBox;
 
   /**
-   * Library to create the face in. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library to create the face in. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -277,16 +279,20 @@ export interface FaceRetrieveParams {
   include?: Array<string> | null;
 
   /**
-   * Library the face belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library the face belongs to. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 }
 
 export interface FaceUpdateParams {
   /**
-   * Query param: Library the face belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Query param: Library the face belongs to. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 
@@ -321,8 +327,10 @@ export interface FaceListParams extends CursorPageParams {
   include?: Array<string> | null;
 
   /**
-   * Library to list from. Optional if the user has a single live (non-trashed)
-   * library; required when they have multiple.
+   * Library to list from. With all-library scope, this ID is optional for a single
+   * live (non-trashed) library and required for multiple live libraries. With a
+   * credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -335,8 +343,10 @@ export interface FaceListParams extends CursorPageParams {
 
 export interface FaceDeleteParams {
   /**
-   * Library the face belongs to. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library the face belongs to. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 }

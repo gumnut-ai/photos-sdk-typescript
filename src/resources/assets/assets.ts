@@ -1151,8 +1151,10 @@ export interface AssetListParams extends CursorPageParams {
   include?: Array<string> | null;
 
   /**
-   * Library to list assets from. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library to list assets from. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -1326,8 +1328,10 @@ export namespace AssetBulkUpdateAssetsParams {
 
 export interface AssetCheckExistenceParams {
   /**
-   * Query param: Library to check assets in. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Query param: Library to check assets in. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 
@@ -1393,8 +1397,10 @@ export interface AssetClusterByGeoParams {
   contributor_id?: string | null;
 
   /**
-   * Library to cluster assets from. Optional if the user has a single live
-   * (non-trashed) library; required when they have multiple.
+   * Library to cluster assets from. With all-library scope, this ID is optional for
+   * a single live (non-trashed) library and required for multiple live libraries.
+   * With a credential restricted to selected libraries, always pass an allowed ID or
+   * the request returns 403.
    */
   library_id?: string | null;
 
@@ -1500,8 +1506,10 @@ export interface AssetCountsParams {
   group_by?: 'day' | 'week' | 'month' | 'year';
 
   /**
-   * Library to count assets in. Optional if the user has a single live (non-trashed)
-   * library; required when they have multiple.
+   * Library to count assets in. With all-library scope, this ID is optional for a
+   * single live (non-trashed) library and required for multiple live libraries. With
+   * a credential restricted to selected libraries, always pass an allowed ID or the
+   * request returns 403.
    */
   library_id?: string | null;
 
@@ -1591,16 +1599,20 @@ export interface AssetDeleteListParams {
   ids: Array<string>;
 
   /**
-   * Query param: Library that owns the assets. Optional if the user has a single
-   * live (non-trashed) library; required when they have multiple.
+   * Query param: Library that owns the assets. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }
 
 export interface AssetEmptyTrashParams {
   /**
-   * Library whose trashed assets to permanently delete. Optional if the user has a
-   * single live (non-trashed) library; required when they have multiple.
+   * Library whose trashed assets to permanently delete. With all-library scope, this
+   * ID is optional for a single live (non-trashed) library and required for multiple
+   * live libraries. With a credential restricted to selected libraries, always pass
+   * an allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }
@@ -1631,8 +1643,10 @@ export interface AssetRestoreParams {
   ids: Array<string>;
 
   /**
-   * Query param: Library that owns the assets. Optional if the user has a single
-   * live (non-trashed) library; required when they have multiple.
+   * Query param: Library that owns the assets. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }
@@ -1645,8 +1659,10 @@ export interface AssetTrashParams {
   ids: Array<string>;
 
   /**
-   * Query param: Library that owns the assets. Optional if the user has a single
-   * live (non-trashed) library; required when they have multiple.
+   * Query param: Library that owns the assets. With all-library scope, this ID is
+   * optional for a single live (non-trashed) library and required for multiple live
+   * libraries. With a credential restricted to selected libraries, always pass an
+   * allowed ID or the request returns 403.
    */
   library_id?: string | null;
 }
