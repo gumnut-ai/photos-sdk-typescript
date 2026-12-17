@@ -55,11 +55,13 @@ export class Assets extends APIResource {
    * });
    * ```
    */
-  create(body: AssetCreateParams, options?: RequestOptions): APIPromise<AssetResponse> {
+  create(params: AssetCreateParams, options?: RequestOptions): APIPromise<AssetResponse> {
+    const { respect_exclusions, ...body } = params;
     return this._client.post(
       '/api/assets',
       multipartFormRequestOptions(
         {
+          query: { respect_exclusions },
           body,
           ...options,
           ...(options?.maxRetries == null && this._client.maxRetries === 2 ? { maxRetries: 0 } : {}),
@@ -125,9 +127,11 @@ export class Assets extends APIResource {
   }
 
   /**
-   * Deletes the asset entirely — the database record, the stored file, and all
-   * associated data (faces, album links, etc.). **Irreversible.** Moving the asset
-   * to trash is the recoverable alternative.
+   * Permanently deletes the asset record, stored file, faces and album links.
+   * **Irreversible.** Moving the asset to trash is the recoverable alternative.
+   * Libraries with backup exclusions enabled retain a record of each permanently
+   * deleted original so backup can skip identical files until the original is added
+   * again or the library is permanently deleted.
    *
    * To take an asset out of one album but keep it in the library, remove it from the
    * album instead. Deleting an album does not delete its assets.
@@ -245,9 +249,11 @@ export class Assets extends APIResource {
   }
 
   /**
-   * Hard-deletes each specified asset — the database record, the stored file, and
-   * all associated data (faces, album links, etc.). **Irreversible.** Moving assets
-   * to trash is the recoverable alternative.
+   * Hard-deletes each specified asset — the database record, the stored file, faces
+   * and album links. **Irreversible.** Moving assets to trash is the recoverable
+   * alternative. Libraries with backup exclusions enabled retain a record of each
+   * permanently deleted original so backup can skip identical files until the
+   * original is added again or the library is permanently deleted.
    *
    * @example
    * ```ts
@@ -263,7 +269,10 @@ export class Assets extends APIResource {
 
   /**
    * Permanently deletes every trashed asset and its associated stored data from the
-   * caller's library. **Irreversible**.
+   * caller's library. **Irreversible**. Libraries with backup exclusions enabled
+   * retain a record of each permanently deleted original so backup can skip
+   * identical files until the original is added again or the library is permanently
+   * deleted.
    *
    * @example
    * ```ts
@@ -283,7 +292,9 @@ export class Assets extends APIResource {
    * files. The caller must own the source library and either own the destination
    * library or be a collaborator on it. A scoped credential must cover both
    * libraries and allow both `delete_permanently` and `write`. Moved assets leave
-   * the source library's albums, people, and stacks.
+   * the source library's albums, people, and stacks. If backup exclusions are
+   * enabled in the source, backup requests that respect exclusions skip those
+   * originals there. A move clears matching destination exclusions.
    *
    * Returns 200 with one result per asset even when some assets could not be moved.
    * Each result describes the asset's state when the request ran, so repeating a
@@ -329,7 +340,10 @@ export class Assets extends APIResource {
   /**
    * Soft-deletes the given assets. Trashed assets are excluded from default
    * list/search results and are purged after the configured retention window.
-   * **Reversible** by restoring the assets until purge.
+   * **Reversible** by restoring the assets until purge. Libraries with backup
+   * exclusions enabled retain a record of each permanently deleted original so
+   * backup can skip identical files until the original is added again or the library
+   * is permanently deleted.
    *
    * To trash an entire library at once instead of enumerating asset IDs, move the
    * library to trash.
@@ -955,55 +969,64 @@ export type AssetEmptyTrashResponse = Shared.DeletionResponse;
 
 export interface AssetCreateParams {
   /**
-   * The image or video file, sent as a binary multipart part with a filename. The
-   * file's MIME type is derived from the filename extension and must be an image or
-   * video type; files with an unrecognized or non-media extension are rejected
-   * with 422. The filename is stored as the asset's original file name (maximum 1024
-   * characters). The API imposes no fixed per-file size limit; uploads are
-   * constrained only by the storage caps.
+   * Body param: The image or video file, sent as a binary multipart part with a
+   * filename. The file's MIME type is derived from the filename extension and must
+   * be an image or video type; files with an unrecognized or non-media extension are
+   * rejected with 422. The filename is stored as the asset's original file name
+   * (maximum 1024 characters). The API imposes no fixed per-file size limit; uploads
+   * are constrained only by the storage caps.
    */
   asset_data: Uploadable;
 
   /**
-   * Identifier of this asset on the uploading device, chosen by the client (for
-   * example, the device's local asset ID). Stored verbatim and usable for
-   * device-based existence checks; plays no part in upload-time duplicate detection.
+   * Body param: Identifier of this asset on the uploading device, chosen by the
+   * client (for example, the device's local asset ID). Stored verbatim and usable
+   * for device-based existence checks; plays no part in upload-time duplicate
+   * detection.
    */
   device_asset_id: string;
 
   /**
-   * Identifier of the uploading device or client, chosen by the client. Paired with
-   * `device_asset_id` for device-based existence checks.
+   * Body param: Identifier of the uploading device or client, chosen by the client.
+   * Paired with `device_asset_id` for device-based existence checks.
    */
   device_id: string;
 
   /**
-   * When the file was created on the uploading device, as an ISO 8601 datetime. Also
-   * serves as the fallback for the asset's local capture time when the file's
-   * embedded metadata carries no usable timestamp.
+   * Body param: When the file was created on the uploading device, as an ISO 8601
+   * datetime. Also serves as the fallback for the asset's local capture time when
+   * the file's embedded metadata carries no usable timestamp.
    */
   file_created_at: string;
 
   /**
-   * When the file was last modified on the uploading device, as an ISO 8601
-   * datetime.
+   * Body param: When the file was last modified on the uploading device, as an ISO
+   * 8601 datetime.
    */
   file_modified_at: string;
 
   /**
-   * Album to add the uploaded asset to. The album must be live and in the upload's
-   * library, or the request is refused with 404 and nothing is stored. When given,
-   * the asset is in the album when the request succeeds, including when the upload
-   * deduplicates to an existing asset. In a first-party Gumnut app session, an album
-   * Contributor or Collaborator can upload into the album without write access to
-   * its library; `library_id` must then name the album's library.
+   * Query param: When true, refuse an exact original previously moved out or
+   * permanently deleted in a library with backup exclusions enabled (409). When
+   * omitted or false, a successful upload adds the file back and clears its
+   * exclusion.
+   */
+  respect_exclusions?: boolean;
+
+  /**
+   * Body param: Album to add the uploaded asset to. The album must be live and in
+   * the upload's library, or the request is refused with 404 and nothing is stored.
+   * When given, the asset is in the album when the request succeeds, including when
+   * the upload deduplicates to an existing asset. In a first-party Gumnut app
+   * session, an album Contributor or Collaborator can upload into the album without
+   * write access to its library; `library_id` must then name the album's library.
    */
   album_id?: string | null;
 
   /**
-   * Library to upload into. For an all-library credential, omit to use the account's
-   * sole live library or create a fresh default when there are no live libraries;
-   * pass explicitly when the account has multiple live libraries. For a
+   * Body param: Library to upload into. For an all-library credential, omit to use
+   * the account's sole live library or create a fresh default when there are no live
+   * libraries; pass explicitly when the account has multiple live libraries. For a
    * selected-library credential, omit to use its sole selected library; pass
    * explicitly when it selects multiple libraries.
    */
