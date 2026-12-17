@@ -129,9 +129,10 @@ export class Assets extends APIResource {
   /**
    * Permanently deletes the asset record, stored file, faces and album links.
    * **Irreversible.** Moving the asset to trash is the recoverable alternative.
-   * Libraries with backup exclusions enabled retain a record of each permanently
-   * deleted original so backup can skip identical files until the original is added
-   * again or the library is permanently deleted.
+   * After permanent deletion, Gumnut may keep the original file’s SHA-256 checksum
+   * and removal reason so supported backups can skip identical files. This asset
+   * exclusion remains until the original is added back to the library or the library
+   * is permanently deleted.
    *
    * To take an asset out of one album but keep it in the library, remove it from the
    * album instead. Deleting an album does not delete its assets.
@@ -178,7 +179,7 @@ export class Assets extends APIResource {
    * Checks which assets exist in the user's library based on checksums or device
    * identifiers. Provide exactly one of: checksums, checksum_sha1s, or (deviceId AND
    * deviceAssetIds). List parameters are limited to 5000 items. SHA-256 checks also
-   * return matching backup exclusions in the same library. Match by checksum,
+   * return matching asset exclusions in the same library. Match by checksum,
    * regardless of list order. Only the library owner receives removal reasons.
    *
    * @example
@@ -253,9 +254,10 @@ export class Assets extends APIResource {
   /**
    * Hard-deletes each specified asset — the database record, the stored file, faces
    * and album links. **Irreversible.** Moving assets to trash is the recoverable
-   * alternative. Libraries with backup exclusions enabled retain a record of each
-   * permanently deleted original so backup can skip identical files until the
-   * original is added again or the library is permanently deleted.
+   * alternative. After permanent deletion, Gumnut may keep the original file’s
+   * SHA-256 checksum and removal reason so supported backups can skip identical
+   * files. This asset exclusion remains until the original is added back to the
+   * library or the library is permanently deleted.
    *
    * @example
    * ```ts
@@ -271,10 +273,10 @@ export class Assets extends APIResource {
 
   /**
    * Permanently deletes every trashed asset and its associated stored data from the
-   * caller's library. **Irreversible**. Libraries with backup exclusions enabled
-   * retain a record of each permanently deleted original so backup can skip
-   * identical files until the original is added again or the library is permanently
-   * deleted.
+   * caller's library. **Irreversible**. After permanent deletion, Gumnut may keep
+   * the original file’s SHA-256 checksum and removal reason so supported backups can
+   * skip identical files. This asset exclusion remains until the original is added
+   * back to the library or the library is permanently deleted.
    *
    * @example
    * ```ts
@@ -294,9 +296,10 @@ export class Assets extends APIResource {
    * files. The caller must own the source library and either own the destination
    * library or be a collaborator on it. A scoped credential must cover both
    * libraries and allow both `delete_permanently` and `write`. Moved assets leave
-   * the source library's albums, people, and stacks. If backup exclusions are
-   * enabled in the source, backup requests that respect exclusions skip those
-   * originals there. A move clears matching destination exclusions.
+   * the source library's albums, people, and stacks. A successful move may leave an
+   * asset exclusion in the source library so backup requests that respect exclusions
+   * skip the identical original there. A move clears matching destination
+   * exclusions.
    *
    * Returns 200 with one result per asset even when some assets could not be moved.
    * Each result describes the asset's state when the request ran, so repeating a
@@ -342,10 +345,10 @@ export class Assets extends APIResource {
   /**
    * Soft-deletes the given assets. Trashed assets are excluded from default
    * list/search results and are purged after the configured retention window.
-   * **Reversible** by restoring the assets until purge. Libraries with backup
-   * exclusions enabled retain a record of each permanently deleted original so
-   * backup can skip identical files until the original is added again or the library
-   * is permanently deleted.
+   * **Reversible** by restoring the assets until purge. After permanent deletion,
+   * Gumnut may keep the original file’s SHA-256 checksum and removal reason so
+   * supported backups can skip identical files. This asset exclusion remains until
+   * the original is added back to the library or the library is permanently deleted.
    *
    * To trash an entire library at once instead of enumerating asset IDs, move the
    * library to trash.
@@ -1033,10 +1036,9 @@ export interface AssetCreateParams {
   file_modified_at: string;
 
   /**
-   * Query param: When true, refuse an exact original previously moved out or
-   * permanently deleted in a library with backup exclusions enabled (409). When
-   * omitted or false, a successful upload adds the file back and clears its
-   * exclusion.
+   * Query param: When true, return 409 if the original file matches an asset
+   * exclusion in the destination library. When omitted or false, a successful upload
+   * adds the file back and clears its exclusion.
    */
   respect_exclusions?: boolean;
 
