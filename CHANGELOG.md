@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.205.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.204.0...v0.205.0) (2026-12-19)
+
+
+### Features
+
+* **api:** api update ([2dcfeca](https://github.com/gumnut-ai/photos-sdk-typescript/commit/2dcfeca74be738273de531609ca1a2811a7a9590))
+* **api:** api update ([ecc3c86](https://github.com/gumnut-ai/photos-sdk-typescript/commit/ecc3c86b5c89f85f3ed52bcf29ae5ff0bd1c711d))
+* **api:** api update ([a635b94](https://github.com/gumnut-ai/photos-sdk-typescript/commit/a635b9466620cf0c255081f624073a5a1dbf4700))
+
 ## [0.204.0](https://github.com/gumnut-ai/photos-sdk-typescript/compare/v0.203.0...v0.204.0) (2026-12-17)
 
 ### Documentation
